@@ -52,7 +52,7 @@ const Hero = () => {
                     <div className="absolute top-0 right-0 w-[120%] h-[120%] bg-primary/10 rounded-full blur-3xl -z-10 translate-x-10 -translate-y-10"></div>
 
                     {/* Main Visual Placeholder */}
-                    <div className="relative bg-base-200 border-4 border-base-300 rounded-3xl shadow-2xl p-2 z-10 aspect-[4/3] flex items-center justify-center">
+                    <div className="relative bg-base-200 border-4 border-base-300 rounded-3xl shadow-2xl p-2 z-10 aspect-4/3 flex items-center justify-center">
                         {/* Replace this div with an actual image of the ESP32 hardware or a farmer using the app */}
                         <div className="text-center">
                             <Smartphone size={64} className="mx-auto text-base-content/30 mb-4"></Smartphone>
