@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, ShieldCheck, Droplets, ArrowRight } from 'lucide-react';
+import { Activity, ShieldCheck, Droplets, ArrowRight, Smartphone } from 'lucide-react';
 
 const Hero = () => {
     return (
@@ -55,7 +55,7 @@ const Hero = () => {
                     <div className="relative bg-base-200 border-4 border-base-300 rounded-3xl shadow-2xl p-2 z-10 aspect-[4/3] flex items-center justify-center">
                         {/* Replace this div with an actual image of the ESP32 hardware or a farmer using the app */}
                         <div className="text-center">
-                            <Smartphone size={64} className="mx-auto text-base-content/30 mb-4" />
+                            <Smartphone size={64} className="mx-auto text-base-content/30 mb-4"></Smartphone>
                             <p className="text-base-content/50 font-medium">App & Hardware Interface Mockup</p>
                         </div>
 
