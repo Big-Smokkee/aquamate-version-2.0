@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, Waves, Globe, LogIn } from 'lucide-react';
-
+import aquaMateLogoNight from '../../assets/Aquamate_logo_night_-removebg-preview.png'
 const Navbar = () => {
     // State for language toggle (Default: English)
     const [language, setLanguage] = useState('EN');
@@ -10,7 +10,7 @@ const Navbar = () => {
     };
 
     return (
-        <div className="navbar bg-base-100 shadow-sm sticky top-0 z-50 px-4 lg:px-12">
+        <div className="navbar bg-base shadow-sm sticky top-0 z-50 px-4 lg:px-12 inter">
             {/* --- Mobile Menu & Logo (Left) --- */}
             <div className="navbar-start">
                 {/* Mobile Hamburger Dropdown */}
@@ -31,10 +31,14 @@ const Navbar = () => {
 
                 {/* Brand Logo */}
                 <a href="/" className="btn btn-ghost text-xl flex items-center gap-2 hover:bg-transparent px-1">
-                    <div className="p-1.5 bg-primary/10 rounded-lg text-primary">
-                        <Waves size={24} />
-                    </div>
-                    <span className="font-bold tracking-tight">Aqua Mate</span>
+                    <img
+                        src={aquaMateLogoNight}
+                        alt="Aquamate Logo"
+                        className="h-80 w-80 object-contain"
+                        style={{ display: 'block' }}
+                    />
+
+
                 </a>
             </div>
 
@@ -57,7 +61,7 @@ const Navbar = () => {
                     aria-label="Toggle Language"
                 >
                     <Globe size={18} className="text-base-content/70" />
-                    <span className="font-semibold hidden sm:inline-block">
+                    <span className="font-semibold hidden sm:inline-block hind">
                         {language === 'EN' ? 'EN / বাংলা' : 'বাংলা / EN'}
                     </span>
                     <span className="font-semibold sm:hidden">{language}</span>
