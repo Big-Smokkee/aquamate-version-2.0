@@ -30,7 +30,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Brand Logo */}
-                <a href="/" className="btn btn-ghost text-xl flex items-center gap-2 hover:bg-transparent px-1">
+                <a href="/" className="btn btn-ghost  hover:bg-transparent px-1">
                     <img
                         src={aquaMateLogoNight}
                         alt="Aquamate Logo"
