@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "title": "Real-Time Sensor Tracking",
+    "description": "Continuously measures pH, Dissolved Oxygen (DO), and Temperature using our rugged ESP32-based node. No more manual testing.",
+    "icon": "Activity",
+    "bgColor": "bg-blue-500/10",
+    "borderColor": "group-hover:border-blue-400"
+  },
+  {
+    "id": 2,
+    "title": "Automated SMS Alerts",
+    "description": "Instantly sends SMS and email notifications to your phone the moment water parameters drop below safe, pre-set thresholds.",
+    "icon": "BellRing",
+    "bgColor": "bg-error/10",
+    "borderColor": "group-hover:border-error"
+  },
+  {
+    "id": 3,
+    "title": "Farmer-Friendly Dashboard",
+    "description": "A simple, multilingual interface that translates complex water data into clear, color-coded health statuses (Safe / Warning / Danger).",
+    "icon": "Smartphone",
+    "bgColor": "bg-emerald-500/10",
+    "borderColor": "group-hover:border-emerald-400"
+  },
+  {
+    "id": 4,
+    "title": "Built for Local Ponds",
+    "description": "Waterproof casing, power-efficient, and optimized specifically for standard 150–200 sq meter ponds in Bangladesh.",
+    "icon": "Droplet",
+    "bgColor": "bg-cyan-500/10",
+    "borderColor": "group-hover:border-cyan-400"
+  }
+]
