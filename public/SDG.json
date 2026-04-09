@@ -1,0 +1,44 @@
+[
+  {
+    "sdgNumber": 1,
+    "title": "No Poverty",
+    "colorCode": "#E5243B",
+    "iconName": "https://i.ibb.co.com/fGBDTcDs/OIP-20.webp",
+    "impact": "By reducing fish mortality from 25% to 9%, farmers secure their investments and significantly increase their seasonal profit margins."
+  },
+  {
+    "sdgNumber": 2,
+    "title": "Zero Hunger",
+    "colorCode": "#DDA63A",
+    "iconName": "https://i.ibb.co.com/KcBTL6ts/E-SDG-goals-icons-individual-rgb-02.png",
+    "impact": "Empowering local hatcheries ensures a more stable, sustainable, and higher-yield production of vital protein sources for the community."
+  },
+  {
+    "sdgNumber": 8,
+    "title": "Decent Work & Economic Growth",
+    "colorCode": "#A21942",
+    "iconName": "https://i.ibb.co.com/vC55C4Fj/OIP-21.webp",
+    "impact": "Modernizing traditional farming creates safer, tech-driven jobs and protects the livelihoods of rural aquaculture workers."
+  },
+  {
+    "sdgNumber": 9,
+    "title": "Industry, Innovation & Infrastructure",
+    "colorCode": "#FD6925",
+    "iconName": "https://i.ibb.co.com/6cqZtmBR/OIP-22.webp",
+    "impact": "Bringing accessible IoT, real-time data, and cloud infrastructure to rural fish farmers who previously relied on guesswork."
+  },
+  {
+    "sdgNumber": 12,
+    "title": "Responsible Consumption",
+    "colorCode": "#BF8B2E",
+    "iconName": "https://i.ibb.co.com/9mWHmWts/OIP-23.webp",
+    "impact": "Data-driven aeration means electricity and resources are only used when oxygen levels drop, reducing energy waste."
+  },
+  {
+    "sdgNumber": 14,
+    "title": "Life Below Water",
+    "colorCode": "#0A97D9",
+    "iconName": "https://i.ibb.co.com/RT5HSpQp/E-SDG-goals-icons-individual-rgb-14.png",
+    "impact": "Preventing toxic water conditions and maintaining safe pH and DO levels directly protects aquatic life from sudden mass die-offs."
+  }
+]
