@@ -32,7 +32,7 @@ const Feature = ({ feature }) => {
 
                     {/* Text Content */}
                     <div>
-                        <h3 className="text-2xl font-bold text-base-content mb-3 group-hover:text-current transition-colors duration-300 manrope">
+                        <h3 className="text-2xl font-bold text-base-content mb-3 group-hover:text-current transition-colors duration-300 raleway">
                             {feature.title}
                         </h3>
                         <p className="text-base-content/70 leading-relaxed font-medium inter">

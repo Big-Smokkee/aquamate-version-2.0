@@ -20,7 +20,7 @@ const Features = ({ featurePromise }) => {
                     <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block inter">
                         Core Capabilities
                     </span>
-                    <h2 className="text-4xl lg:text-5xl font-extrabold text-base-content mb-4 space">
+                    <h2 className="text-3xl lg:text-5xl font-extrabold  mb-4 space text-transparent bg-clip-text bg-linear-to-r from-blue-500 to-teal-500">
                         Everything you need. <br /> Nothing you don't.
                     </h2>
                     <p className="text-lg text-base-content/70 inter">
