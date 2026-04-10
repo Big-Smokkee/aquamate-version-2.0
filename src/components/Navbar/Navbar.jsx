@@ -68,8 +68,8 @@ const Navbar = () => {
                 </button>
 
                 {/* Login Button */}
-                <a href="/login" className="btn btn-primary btn-sm sm:btn-md shadow-md">
-                    <LogIn size={18} className="hidden sm:inline-block" />
+                <a href="/login" className="btn  sm:btn-md  btn-lg shadow-lg bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl raleway font-semibold">
+                    <LogIn size={18} className="hidden sm:inline-block " />
                     Login
                 </a>
             </div>
