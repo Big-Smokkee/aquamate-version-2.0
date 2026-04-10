@@ -1,5 +1,5 @@
 import React, { use } from 'react';
-import { Cpu, Wifi, MessageSquareText } from 'lucide-react';
+import { Cpu, Wifi, MessageSquareText, BicepsFlexed } from 'lucide-react';
 import HowItWork from '../HowItWork/HowItWork';
 
 const HowItWorks = ({ howItWorksPromise }) => {
@@ -14,6 +14,10 @@ const HowItWorks = ({ howItWorksPromise }) => {
 
                 {/* Section Header */}
                 <div className="text-center max-w-3xl mx-auto mb-16">
+                    <div className="inline-flex px-4 py-1.5 bg-emerald-100 text-emerald-800 font-bold rounded-full text-sm mb-4 border border-blue-100 tracking-wide inter items-center gap-1">
+                        <BicepsFlexed /> Working Procedure
+                    </div>
+
                     <h2 className="text-5xl font-extrabold mb-4 text-transparent bg-clip-text bg-linear-to-r from-emerald-500 to-teal-500 space">
                         How Aqua Mate Works
                     </h2>
