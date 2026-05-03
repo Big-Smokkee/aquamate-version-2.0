@@ -1,13 +1,19 @@
 import React, { useState } from 'react';
 import { Menu, Waves, Globe, LogIn } from 'lucide-react';
 import aquaMateLogoNight from '../../assets/Aquamate_logo_night_-removebg-preview.png'
+import { useNavigate } from 'react-router';
 const Navbar = () => {
     // State for language toggle (Default: English)
     const [language, setLanguage] = useState('EN');
-
+    //navigator
+    const navigate = useNavigate();
     const toggleLanguage = () => {
         setLanguage(language === 'EN' ? 'BN' : 'EN');
     };
+
+    const handleNavigateToLogin = () => {
+        navigate('/auth');
+    }
 
     return (
         <div className="navbar bg-base shadow-sm sticky top-0 z-50 px-4 lg:px-12 inter">
@@ -68,7 +74,7 @@ const Navbar = () => {
                 </button>
 
                 {/* Login Button */}
-                <a href="/login" className="btn  sm:btn-md  btn-lg shadow-lg bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl raleway font-semibold">
+                <a className="btn  sm:btn-md  btn-lg shadow-lg bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl raleway font-semibold" onClick={() => handleNavigateToLogin()}>
                     <LogIn size={18} className="hidden sm:inline-block " />
                     Login
                 </a>
