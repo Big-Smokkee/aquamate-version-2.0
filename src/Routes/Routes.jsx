@@ -1,8 +1,9 @@
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import LandingPage from "../pages/LandingPage/LandingPage";
-import AuthPage from "../pages/AuthPage/AuthPage";
-import Root from "../components/Root/Root";
+import Root from "../Root/Root";
+import Login from "../pages/AuthPage/Login";
+import Register from "../pages/AuthPage/Register";
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -10,12 +11,13 @@ export const router = createBrowserRouter([
         children: [
             { index: true, Component: LandingPage },
             {
-
+                path: 'auth/login',
+                Component: Login
             },
             {
-                path: '/auth',
-                Component: AuthPage
+                path: 'auth/register',
+                Component: Register
             }
-        ],
-    },
+        ]
+    }
 ]);
