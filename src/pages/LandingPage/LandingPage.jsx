@@ -2,7 +2,6 @@ import React, { Suspense } from 'react';
 import Features from '../../components/Features/Features'
 import Hero from '../../components/Hero/Hero'
 import HowItWorks from '../../components/HowItWorks/HowItWorks'
-import PricingROI from '../../components/PricingROI/PricingROI'
 import ProblemSolution from '../../components/ProblemSolution/ProblemSolution'
 import ContactUs from '../../components/ContactUs/ContactUs'
 import SDGAlignments from '../../components/SDGAlignments/SDGAlignments'
@@ -34,9 +33,6 @@ const LandingPage = () => {
                 <Suspense fallback={<span>loading.</span>}>
                     <SDGAlignments SDGAlignmentProimise={SDGAlignmentProimise}></SDGAlignments>
                 </Suspense>
-            </section>
-            <section>
-                <PricingROI></PricingROI>
             </section>
             <section>
                 <ContactUs></ContactUs>
