@@ -3,7 +3,8 @@ import { Waves, Mail, Phone, MapPin } from 'lucide-react';
 import fbImg from '../../assets/Icon.png'
 import linkedIn from '../../assets/Vector.png'
 import youtubeImage from '../../assets/Icon (2).png'
-import aquaMateLogoNight from '../../assets/Aquamate_logo_night_-removebg-preview.png'
+import aquaMateLogoNight from '../../assets/Aqua_Mate_Logo.png'
+import { Link } from 'react-router';
 const Footer = () => {
     return (
         <footer className="bg-base-300 text-base-content pt-16 pb-8 border-t border-base-200">
@@ -12,16 +13,14 @@ const Footer = () => {
 
                     {/* Brand Info */}
                     <div className="flex flex-col gap-4">
-                        <a href="/" className="btn btn-ghost  hover:bg-transparent px-1">
+                        {/* Brand Logo */}
+                        <Link to="/" className="hover:bg-transparent px-1 h-auto">
                             <img
-                                src={aquaMateLogoNight}
+                                src={aquaMateLogoNight} // ideally replace with aquamate-logo.svg
                                 alt="Aquamate Logo"
-                                className="h-80 w-60 object-contain"
-                                style={{ display: 'block' }}
+                                className="h-16 w-auto object-contain block"
                             />
-
-
-                        </a>
+                        </Link>
                         <p className="text-base-content/70 text-sm leading-relaxed">
                             Empowering smallholder farmers in Bangladesh with smart, IoT-enabled aquaculture. Reduce mortality, increase yield, and farm with confidence.
                         </p>

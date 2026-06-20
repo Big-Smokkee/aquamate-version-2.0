@@ -1,22 +1,36 @@
 import React, { useState } from 'react';
-import { Menu, Waves, Globe, LogIn } from 'lucide-react';
-import aquaMateLogoNight from '../../assets/Aquamate_logo_night_-removebg-preview.png'
-import { useNavigate } from 'react-router';
+import { Menu, Globe, LogIn } from 'lucide-react';
+import aquaMateLogoNight from '../../assets/Aqua_Mate_Logo.png'
+import { NavLink, useNavigate } from 'react-router';
+
 const Navbar = () => {
     // State for language toggle (Default: English)
     const [language, setLanguage] = useState('EN');
-    //navigator
+
+    // Navigator
     const navigate = useNavigate();
+
     const toggleLanguage = () => {
         setLanguage(language === 'EN' ? 'BN' : 'EN');
     };
 
     const handleNavigateToLogin = () => {
-        navigate('/auth');
-    }
+        navigate('/auth/login');
+    };
+
+    // Using NavLink instead of Link to leverage the automatic .active class
+    const links = (
+        <>
+            <li><NavLink to="/" className="hover:text-emerald-500 transition-colors">Home</NavLink></li>
+            <li><NavLink to="/features" className="hover:text-emerald-500 transition-colors">Features</NavLink></li>
+            <li><NavLink to="/how-it-works" className="hover:text-emerald-500 transition-colors">How it Works</NavLink></li>
+            <li><NavLink to="/impact" className="hover:text-emerald-500 transition-colors">Impact</NavLink></li>
+        </>
+    );
 
     return (
-        <div className="navbar bg-base shadow-sm sticky top-0 z-50 px-4 lg:px-12 inter">
+        <div className="navbar bg-base-100 shadow-sm sticky top-0 z-50 px-4 lg:px-12 inter">
+
             {/* --- Mobile Menu & Logo (Left) --- */}
             <div className="navbar-start">
                 {/* Mobile Hamburger Dropdown */}
@@ -28,38 +42,29 @@ const Navbar = () => {
                         tabIndex={0}
                         className="menu menu-md dropdown-content mt-3 z-1 p-2 shadow-lg bg-base-100 rounded-box w-52 border border-base-200"
                     >
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#how-it-works">How it Works</a></li>
-                        <li><a href="#impact">Impact</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
+                        {links}
                     </ul>
                 </div>
 
                 {/* Brand Logo */}
-                <a href="/" className="btn btn-ghost  hover:bg-transparent px-1">
+                <NavLink to="/" className=" hover:bg-transparent px-1 h-auto">
                     <img
-                        src={aquaMateLogoNight}
+                        src={aquaMateLogoNight} // ideally replace with aquamate-logo.svg
                         alt="Aquamate Logo"
-                        className="h-80 w-80 object-contain"
-                        style={{ display: 'block' }}
+                        className="h-16 w-auto object-contain block"
                     />
-
-
-                </a>
+                </NavLink>
             </div>
 
             {/* --- Desktop Links (Center) --- */}
             <div className="navbar-center hidden lg:flex">
-                <ul className="menu menu-horizontal px-1 font-medium text-base-content/80">
-                    <li><a href="#features" className="hover:text-primary">Features</a></li>
-                    <li><a href="#how-it-works" className="hover:text-primary">How it Works</a></li>
-                    <li><a href="#impact" className="hover:text-primary">Impact</a></li>
-                    <li><a href="#pricing" className="hover:text-primary">Pricing</a></li>
+                <ul className="menu menu-horizontal px-1 font-medium ">
+                    {links}
                 </ul>
             </div>
 
             {/* --- Actions (Right) --- */}
-            <div className="navbar-end flex gap-2 sm:gap-4">
+            <div className="navbar-end flex gap-2 sm:gap-4 items-center">
                 {/* Language Toggle */}
                 <button
                     onClick={toggleLanguage}
@@ -73,11 +78,14 @@ const Navbar = () => {
                     <span className="font-semibold sm:hidden">{language}</span>
                 </button>
 
-                {/* Login Button */}
-                <a className="btn  sm:btn-md  btn-lg shadow-lg bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl raleway font-semibold" onClick={() => handleNavigateToLogin()}>
-                    <LogIn size={18} className="hidden sm:inline-block " />
+                {/* Login Button - Configured with outline, theme color, and black hover */}
+                <button
+                    onClick={handleNavigateToLogin}
+                    className="btn btn-sm sm:btn-md btn-outline border-teal-600 text-teal-600  hover:border-teal-600 hover:text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-teal-600"
+                >
+                    <LogIn size={18} className="hidden sm:inline-block" />
                     Login
-                </a>
+                </button>
             </div>
         </div>
     );
