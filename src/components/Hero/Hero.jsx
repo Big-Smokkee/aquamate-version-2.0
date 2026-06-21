@@ -24,11 +24,11 @@ const Hero = () => {
 
                     {/* Call to Action Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-4">
-                        <button className="btn  btn-lg shadow-lg bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl raleway">
+                        <button className="btn  btn-outline border-teal-600 hover:text-teal-600 hover:bg-base-100 bg-teal-600 text-white rounded-xl font-semibold transition-all duration-300 shadow-sm btn-lg">
                             Get Aqua Mate
                             <ArrowRight size={20} />
                         </button>
-                        <button className="btn btn-outline btn-lg rounded-2xl raleway">
+                        <button className="btn btn-lg btn-outline border-teal-600 text-teal-600  hover:border-teal-600 hover:text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-teal-600 ">
                             Watch Demo
                         </button>
                     </div>
