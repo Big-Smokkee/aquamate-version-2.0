@@ -25,7 +25,7 @@ const Feature = ({ feature }) => {
                 <div className="flex flex-col sm:flex-row gap-6 items-center">
                     {/* Icon Container */}
                     <div
-                        className={`p-4 rounded-2xl ${feature.bgColor} shrink-0 animate-bounce shadow-inner transition-colors duration-300`}
+                        className={`p-4 rounded-2xl ${feature.bgColor} shrink-0  shadow-inner transition-colors duration-300`}
                     >
                         {IconComponent && <IconComponent size={32} className="text-current" />}
                     </div>
