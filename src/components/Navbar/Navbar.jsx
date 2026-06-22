@@ -23,7 +23,7 @@ const Navbar = () => {
         <>
             <li><NavLink to="/" className="hover:text-emerald-500 transition-colors">Home</NavLink></li>
             <li><NavLink to="/features" className="hover:text-emerald-500 transition-colors">Features</NavLink></li>
-            <li><NavLink to="/how-it-works" className="hover:text-emerald-500 transition-colors">How it Works</NavLink></li>
+            <li><NavLink to="/working-procedure" className="hover:text-emerald-500 transition-colors">How it Works</NavLink></li>
             <li><NavLink to="/impact" className="hover:text-emerald-500 transition-colors">Impact</NavLink></li>
         </>
     );
