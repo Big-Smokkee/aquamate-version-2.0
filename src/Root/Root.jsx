@@ -5,7 +5,7 @@ import Footer from '../components/Footer/Footer';
 
 const Root = () => {
     return (
-        <body>
+        <>
             <nav>
                 <Navbar></Navbar>
             </nav>
@@ -15,7 +15,7 @@ const Root = () => {
             <footer>
                 <Footer></Footer>
             </footer>
-        </body >
+        </ >
     );
 };
 
