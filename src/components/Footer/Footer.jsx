@@ -30,10 +30,10 @@ const Footer = () => {
                     <div>
                         <h4 className="font-bold text-lg mb-4 text-base-content raleway">Quick Links</h4>
                         <ul className="space-y-3 text-sm text-base-content/70 inter">
-                            <li><a href="#features" className="hover:text-primary transition-colors">Features</a></li>
-                            <li><a href="#how-it-works" className="hover:text-primary transition-colors">How it Works</a></li>
-                            <li><a href="#pricing" className="hover:text-primary transition-colors">Pricing & ROI</a></li>
-                            <li><a href="/login" className="hover:text-primary transition-colors">Farmer Login</a></li>
+                            <li><a href="#features" className="hover:text-success transition-colors">Features</a></li>
+                            <li><a href="#how-it-works" className="hover:text-success transition-colors">How it Works</a></li>
+                            <li><a href="#pricing" className="hover:text-success transition-colors">Pricing & ROI</a></li>
+                            <li><a href="/login" className="hover:text-success transition-colors">Farmer Login</a></li>
                         </ul>
                     </div>
 
@@ -42,15 +42,15 @@ const Footer = () => {
                         <h4 className="font-bold text-lg mb-4 text-base-content raleway">Contact Us</h4>
                         <ul className="space-y-3 text-sm text-base-content/70 inter">
                             <li className="flex items-center gap-3">
-                                <Phone size={16} className="text-primary" />
+                                <Phone size={16} className="text-success" />
                                 <span>+880 1XXX-XXXXXX</span>
                             </li>
                             <li className="flex items-center gap-3">
-                                <Mail size={16} className="text-primary" />
+                                <Mail size={16} className="text-success" />
                                 <span>support@aquamate.com.bd</span>
                             </li>
                             <li className="flex items-start gap-3">
-                                <MapPin size={16} className="text-primary shrink-0 mt-0.5" />
+                                <MapPin size={16} className="text-success shrink-0 mt-0.5" />
                                 <span>Bangladesh</span>
                             </li>
                         </ul>
@@ -64,13 +64,13 @@ const Footer = () => {
                             <span className="badge badge-outline badge-sm">SDG 14: Life Below Water</span>
                         </div>
                         <div className="flex items-center gap-4">
-                            <a href="#" className="p-2 bg-base-100 rounded-full hover:text-primary hover:shadow-md transition-all">
+                            <a href="#" className="p-2 bg-base-100 rounded-full hover:text-success hover:shadow-md transition-all">
                                 <img src={fbImg} alt="facebook image" />
                             </a>
-                            <a href="#" className="p-2 bg-base-100 rounded-full hover:text-primary hover:shadow-md transition-all">
+                            <a href="#" className="p-2 bg-base-100 rounded-full hover:text-success hover:shadow-md transition-all">
                                 <img src={linkedIn} alt="linked in image" />
                             </a>
-                            <a href="#" className="p-2 bg-base-100 rounded-full hover:text-primary hover:shadow-md transition-all">
+                            <a href="#" className="p-2 bg-base-100 rounded-full hover:text-success hover:shadow-md transition-all">
                                 <img src={youtubeImage} alt="youtube image" />
                             </a>
                         </div>
@@ -84,8 +84,8 @@ const Footer = () => {
                         © {new Date().getFullYear()} Aqua Mate. All rights reserved.
                     </p>
                     <div className="flex gap-4 text-sm text-base-content/60 space">
-                        <a href="#" className="hover:text-primary">Privacy Policy</a>
-                        <a href="#" className="hover:text-primary">Terms of Service</a>
+                        <a href="#" className="hover:text-success">Privacy Policy</a>
+                        <a href="#" className="hover:text-success">Terms of Service</a>
                     </div>
                 </div>
             </div>
