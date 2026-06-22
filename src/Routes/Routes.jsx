@@ -1,9 +1,12 @@
 import { createBrowserRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";
 import LandingPage from "../pages/LandingPage/LandingPage";
 import Root from "../Root/Root";
-import Login from "../pages/AuthPage/Login";
-import Register from "../pages/AuthPage/Register";
+import Login from "../components/AuthComponents/Login";
+import Register from "../components/AuthComponents/Register";
+import AuthPage from "../pages/AuthPage/AuthPage";
+import Features from "../HomeLayout/Features/Features";
+import HowItWorks from "../HomeLayout/HowItWorks/HowItWorks";
+import SDGAlignments from "../HomeLayout/SDGAlignments/SDGAlignments";
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -11,13 +14,35 @@ export const router = createBrowserRouter([
         children: [
             { index: true, Component: LandingPage },
             {
-                path: 'auth/login',
-                Component: Login
+                path: "/features",
+                Component: Features,
+                loader: () => fetch('/featureData.json')
             },
             {
-                path: 'auth/register',
-                Component: Register
+                path: "/working-procedure",
+                Component: HowItWorks,
+                loader: () => fetch('/workingProcedure.json')
+            },
+            {
+                path: "/impact",
+                Component: SDGAlignments,
+                loader: () => fetch('/SDG.json')
+            }
+
+        ]
+    },
+    {
+        path: "/auth",
+        Component: AuthPage,
+        children: [
+            {
+                path: '/auth/login',
+                element: <Login></Login>
+            },
+            {
+                path: '/auth/register',
+                element: <Register></Register>
             }
         ]
-    }
+    },
 ]);
