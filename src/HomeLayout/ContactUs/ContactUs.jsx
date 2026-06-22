@@ -33,13 +33,13 @@ const ContactUs = () => {
                     <div className="lg:w-1/2 w-full inter">
                         <div className="bg-base-100 p-8 rounded-3xl shadow-xl border border-base-200">
                             <h3 className="text-xl font-bold mb-6">Request a Callback</h3>
-                            <form className="">
+                            <form >
                                 <fieldset className="fieldset space-y-4">
                                     <label className="label">Email</label>
                                     <input type="text" className="input w-full" placeholder="Name" />
                                     <label className="label">Phone number</label>
                                     <input type="text" className="input w-full" placeholder="Phone Number" />
-                                    <button className="btn btn-neutral mt-4">Email Us</button>
+                                    <button className="btn  btn-outline border-teal-600 hover:text-teal-600 hover:bg-base-100 bg-teal-600 text-white rounded-xl font-semibold transition-all duration-300 shadow-sm btn-lg">Email Us</button>
                                 </fieldset>
                             </form>
                         </div>

@@ -1,9 +1,10 @@
-import React, { use } from 'react';
-import { Cpu, Wifi, MessageSquareText, BicepsFlexed } from 'lucide-react';
-import HowItWork from '../../components/HowItWork/HowItWork';
 
-const HowItWorks = ({ howItWorksPromise }) => {
-    const steps = use(howItWorksPromise);
+import { Cpu, Wifi, MessageSquareText, BicepsFlexed } from 'lucide-react';
+import HowItWork from '../../components/HomeComponets/HowItWork/HowItWork';
+import { useLoaderData } from 'react-router';
+
+const HowItWorks = () => {
+    const steps = useLoaderData();
     return (
         <section className="py-20 bg-base-100 relative overflow-hidden" id="how-it-works">
             {/* Decorative background blur to make it vibrant */}

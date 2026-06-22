@@ -1,11 +1,11 @@
-import React, { use } from 'react';
-import SDGAlignment from '../../components/SDGAlignment/SDGAlignment';
+import SDGAlignment from '../../components/HomeComponets/SDGAlignment/SDGAlignment';
 import { Globe } from 'lucide-react';
+import { useLoaderData } from 'react-router';
 
 
-const SDGAlignments = ({ SDGAlignmentProimise }) => {
+const SDGAlignments = () => {
 
-    const SDGData = use(SDGAlignmentProimise);
+    const SDGData = useLoaderData();
     return (
         < section className="py-20 bg-base-100" id="impact-sdg" >
             <div className="container mx-auto px-6 lg:px-12">

@@ -1,10 +1,12 @@
-import React, { use } from 'react';
 
-import Feature from '../../components/Feature/Feature';
+
+import Feature from '../../components/HomeComponets/Feature/Feature';
 import { Shield } from 'lucide-react';
+import { useLoaderData } from 'react-router';
 
-const Features = ({ featurePromise }) => {
-    const featureData = use(featurePromise);
+const Features = () => {
+    // const featureData = use(featurePromise);
+    const featureData = useLoaderData();
     console.log(featureData);
     return (
         <section className="py-24 bg-base-100 relative overflow-hidden" id="features">
