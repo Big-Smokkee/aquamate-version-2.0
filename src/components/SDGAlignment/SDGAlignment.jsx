@@ -1,9 +1,6 @@
-import React from 'react';
-import { TrendingUp, Wheat, Briefcase, Cpu, Recycle, Fish } from 'lucide-react';
+
 const SDGAlignment = ({ sdg }) => {
     return (
-
-
 
         < div
             className="group relative bg-base-100 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-base-200 overflow-hidden flex flex-col h-full hover:-translate-y-1"
