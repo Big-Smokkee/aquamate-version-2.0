@@ -77,7 +77,7 @@ const Register = () => {
                             {/* Full Name */}
                             <div>
                                 <label className="label font-medium text-teal-600">Full Name</label>
-                                <input type="text" className="input input-bordered w-full" placeholder="Your name" />
+                                <input type="text" className="input input-bordered w-full" placeholder="Your name" name="name" />
                             </div>
 
                             {/* Email */}
@@ -112,7 +112,7 @@ const Register = () => {
                             {/* Profile Picture URL */}
                             <div>
                                 <label className="label font-medium text-teal-600">Profile Picture</label>
-                                <input type="url" className="input input-bordered w-full" placeholder="Image URL" name="photoURL" />
+                                <input type="text" className="input input-bordered w-full" placeholder="Image URL" name="photoURL" />
                             </div>
 
                             {/* Farm/Pond Name */}
@@ -157,9 +157,14 @@ const Register = () => {
                                     Register with Google
                                 </button>
                             </div>
-                            {
-                                error && <small className="text-red-600">Password must have uppercase, lowercase, and be at least 6 characters long.</small>
-                            }
+                            {/* Error message */}
+                            {error && (
+                                <div className="md:col-span-2 text-center">
+                                    <small className="text-red-600 font-semibold transition-all duration-300 shadow-sm block w-full">
+                                        Password must have uppercase, lowercase, and be at least 6 characters long.
+                                    </small>
+                                </div>
+                            )}
 
                             {/* Already have account */}
                             <p className="md:col-span-2 text-center text-sm text-gray-400 mt-2">
