@@ -1,8 +1,38 @@
-import React from "react";
+import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
+// import { Link, useLocation, useNavigate } from "react-router";
 import { Link } from "react-router";
+import { AuthContext } from "../../provider/AuthProvider";
+import toast from "react-hot-toast";
 
 const Login = () => {
+    // const { setUser, loginExistingUser, signInWithGoogle } = use(AuthContext);
+    const { setUser, loginExistingUser } = use(AuthContext);
+    // console.log(user);
+    // const location = useLocation();
+    // console.log(location);
+    // const navigate = useNavigate();
+    // const handleNavigation = () => {
+    //     navigate(`${location.state ? location.state : "/"}`)
+    // }
+    // const [email, setEmail] = useState("");
+    // const [showPassword, setShowPassword] = useState(false);
+    const handleLogin = (e) => {
+        e.preventDefault();
+        const email = e.target.email.value;
+        const password = e.target.password.value;
+        loginExistingUser(email, password)
+            .then(res => {
+                const user = res.user
+                toast("Login Successful!");
+                setUser(user);
+                // handleNavigation();
+            })
+            .catch(err => {
+                toast("Invalid Credintial");
+                console.log(err.message);
+            })
+    }
     return (
         <section className="hero min-h-screen bg-base-200">
             <div className="hero-content flex-col lg:flex-row-reverse gap-12">
@@ -22,11 +52,11 @@ const Login = () => {
                 {/* --- Form Section --- */}
                 <div className="card bg-base-100 w-full max-w-sm shadow-2xl border border-teal-600 rounded-2xl">
                     <div className="card-body space-y-4">
-                        <form className="space-y-4">
+                        <form className="space-y-4" onSubmit={handleLogin}>
                             {/* Email */}
                             <div>
                                 <label className="label font-medium text-teal-600">Email</label>
-                                <input
+                                <input name="email"
                                     type="email"
                                     className="input input-bordered w-full rounded-lg focus:ring-2 focus:ring-emerald-400"
                                     placeholder="Enter your email"
@@ -36,7 +66,7 @@ const Login = () => {
                             {/* Password */}
                             <div>
                                 <label className="label font-medium text-teal-600">Password</label>
-                                <input
+                                <input name="password"
                                     type="password"
                                     className="input input-bordered w-full rounded-lg focus:ring-2 focus:ring-emerald-400"
                                     placeholder="Enter your password"
