@@ -7,6 +7,7 @@ import AuthPage from "../pages/AuthPage/AuthPage";
 import Features from "../HomeLayout/Features/Features";
 import HowItWorks from "../HomeLayout/HowItWorks/HowItWorks";
 import SDGAlignments from "../HomeLayout/SDGAlignments/SDGAlignments";
+import LoadingPage from "../pages/LoadingPage/LoadingPage";
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -16,17 +17,20 @@ export const router = createBrowserRouter([
             {
                 path: "/features",
                 Component: Features,
-                loader: () => fetch('/featureData.json')
+                loader: () => fetch('/featureData.json'),
+                hydrateFallbackElement: <LoadingPage></LoadingPage>
             },
             {
                 path: "/working-procedure",
                 Component: HowItWorks,
-                loader: () => fetch('/workingProcedure.json')
+                loader: () => fetch('/workingProcedure.json'),
+                hydrateFallbackElement: <LoadingPage></LoadingPage>
             },
             {
                 path: "/impact",
                 Component: SDGAlignments,
-                loader: () => fetch('/SDG.json')
+                loader: () => fetch('/SDG.json'),
+                hydrateFallbackElement: <LoadingPage></LoadingPage>
             }
 
         ]
