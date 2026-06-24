@@ -3,10 +3,10 @@ import { FcGoogle } from "react-icons/fc";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthProvider";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import toast from "react-hot-toast";
 
 const Register = () => {
-    // const { setUser, signUpNewUser, signInWithGoogle, updateUserProfile } = use(AuthContext);
-    const { setUser, signUpNewUser, updateUserProfile } = use(AuthContext);
+    const { setUser, signUpNewUser, signInWithGoogle, updateUserProfile } = use(AuthContext);
     const [error, setError] = useState(false);
     const navigate = useNavigate();
     const handleNavigation = () => {
@@ -54,6 +54,22 @@ const Register = () => {
                 console.log(err.message);
             })
 
+    }
+    const handleGoogleSignup = (e) => {
+        e.preventDefault();
+        console.log("submitted");
+        signInWithGoogle()
+            .then(res => {
+                const user = res.user
+                toast("Register Successful!");
+                console.log(user);
+                setUser(user);
+                handleNavigation();
+            })
+            .catch(err => {
+                toast("Error in registration");
+                console.log(err.message);
+            })
     }
     return (
         <section className="hero min-h-screen bg-base-200 px-4">
@@ -151,7 +167,7 @@ const Register = () => {
                                 <button
                                     type="button"
                                     className="btn w-full btn-outline border-teal-600 hover:text-teal-600 hover:bg-base-100 bg-teal-600 text-white rounded-xl font-semibold transition-all duration-300 shadow-sm"
-                                    onClick={() => console.log("Google OAuth flow here")}
+                                    onClick={handleGoogleSignup}
                                 >
                                     <FcGoogle size={20} />
                                     Register with Google
