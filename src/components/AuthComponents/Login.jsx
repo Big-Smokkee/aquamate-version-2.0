@@ -6,8 +6,7 @@ import { AuthContext } from "../../provider/AuthProvider";
 import toast from "react-hot-toast";
 
 const Login = () => {
-    // const { setUser, loginExistingUser, signInWithGoogle } = use(AuthContext);
-    const { setUser, loginExistingUser } = use(AuthContext);
+    const { setUser, loginExistingUser, signInWithGoogle } = use(AuthContext);
     // console.log(user);
     // const location = useLocation();
     // console.log(location);
@@ -21,6 +20,7 @@ const Login = () => {
         e.preventDefault();
         const email = e.target.email.value;
         const password = e.target.password.value;
+        console.log("sad");
         loginExistingUser(email, password)
             .then(res => {
                 const user = res.user
@@ -33,6 +33,24 @@ const Login = () => {
                 console.log(err.message);
             })
     }
+
+    const handleGoogleSignIn = (e) => {
+        e.preventDefault();
+        console.log("submitted");
+        signInWithGoogle()
+            .then(res => {
+                const user = res.user;
+                toast("Login Successful!");
+                // console.log(user);
+                setUser(user);
+                // handleNavigation();
+            })
+            .catch(err => {
+                toast("Invalid Credintial");
+                console.log(err.message);
+            })
+    }
+
     return (
         <section className="hero min-h-screen bg-base-200">
             <div className="hero-content flex-col lg:flex-row-reverse gap-12">
@@ -82,14 +100,12 @@ const Login = () => {
 
                             {/* Login button */}
                             <button
-                                type="submit"
                                 className="btn w-full btn-outline border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-white rounded-xl font-semibold transition-all duration-300 shadow-sm"
                             >
                                 Login
                             </button>
                             {/* googel login button  */}
-                            <button
-                                type="submit"
+                            <button onClick={handleGoogleSignIn}
                                 className="btn w-full btn-outline border-teal-600 hover:text-teal-600 hover:bg-base-100 bg-teal-600 text-white rounded-xl font-semibold transition-all duration-300 shadow-sm"
                             >
                                 <span><FcGoogle></FcGoogle></span>
