@@ -42,7 +42,16 @@ const Navbar = () => {
             <li><NavLink to="/features" className="hover:text-emerald-500 transition-colors">Features</NavLink></li>
             <li><NavLink to="/working-procedure" className="hover:text-emerald-500 transition-colors">How it Works</NavLink></li>
             <li><NavLink to="/impact" className="hover:text-emerald-500 transition-colors">Impact</NavLink></li>
-            <li><NavLink to="/user" className="hover:text-emerald-500 transition-colors">Profile</NavLink></li>
+            {
+                user ?
+                    (
+                        <li><NavLink to="/user/dashboard" className="hover:text-emerald-500 transition-colors">Profile</NavLink></li>
+                    )
+                    :
+                    (
+                        <li><NavLink to="/user" className="hover:text-emerald-500 transition-colors">Profile</NavLink></li>
+                    )
+            }
         </>
     );
 
