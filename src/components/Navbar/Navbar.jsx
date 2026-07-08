@@ -4,9 +4,10 @@ import aquaMateLogoNight from '../../assets/Aqua_Mate_Logo.png'
 import { Link, NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../../provider/AuthProvider';
 import toast from 'react-hot-toast';
+import { FaUser } from 'react-icons/fa';
 
 const Navbar = () => {
-    const { user, logoutUser, setUser } = use(AuthContext);
+    const { user, loading, logoutUser, setUser } = use(AuthContext);
 
     console.log(user);
     const handleLogout = () => {
@@ -41,6 +42,7 @@ const Navbar = () => {
             <li><NavLink to="/features" className="hover:text-emerald-500 transition-colors">Features</NavLink></li>
             <li><NavLink to="/working-procedure" className="hover:text-emerald-500 transition-colors">How it Works</NavLink></li>
             <li><NavLink to="/impact" className="hover:text-emerald-500 transition-colors">Impact</NavLink></li>
+            <li><NavLink to="/user" className="hover:text-emerald-500 transition-colors">Profile</NavLink></li>
         </>
     );
 
@@ -97,47 +99,54 @@ const Navbar = () => {
                 {/* Login Button - Configured with outline, theme color, and black hover */}
                 <div className="navbar-end flex gap-2">
                     {
-                        user ? <div className="flex items-center gap-3 relative group">
-                            <div className="avatar avatar-online relative">
-                                <div className="w-12 rounded-full">
-                                    {
-                                        user.photoURL !== null ? <img src={user.photoURL} alt="Invalid" />
-                                            :
-                                            <div className="flex items-center justify-center w-full h-full text-2xl">
-                                                <span className="text-emerald-500"><FaUser></FaUser></span>
-                                            </div>
+                        loading ? (
+                            // ফায়ারবেস যখন ইউজার খুঁজছে, তখন এই ছোট ডেইজিইউআই স্পিনারটা দেখাবে (কোনো ফ্লিকারিং হবে না)
+                            <div className="w-12 flex justify-center items-center">
+                                <span className="loading loading-spinner text-teal-600 loading-md"></span>
+                            </div>
+                        ) :
+                            user ?
+                                (<div className="flex items-center gap-3 relative group">
+                                    <div className="avatar avatar-online relative">
+                                        <div className="w-12 rounded-full">
+                                            {
+                                                user.photoURL !== null ? <img src={user.photoURL} alt="Invalid" />
+                                                    :
+                                                    <div className="flex items-center justify-center w-full h-full text-2xl">
+                                                        <span className="text-emerald-500"><FaUser></FaUser></span>
+                                                    </div>
 
-                                    }
-                                </div>
-                                {/* Hover text */}
-                                <span className="absolute left-[-20] top-1/2 -translate-y-1/2 
+                                            }
+                                        </div>
+                                        {/* Hover text */}
+                                        <span className="absolute left-[-20] top-1/2 -translate-y-1/2 
                      opacity-0 group-hover:opacity-100 
                      transition-all duration-300 
                      bg-black text-white text-sm px-2 py-1 rounded">
-                                    {user.displayName || "User"}
-                                </span>
-                            </div>
-                            <button
-                                onClick={handleLogout}
-                                className="btn btn-sm sm:btn-md btn-outline border-teal-600  bg-teal-600 hover:border-white text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-base-100"
-                            >
-                                Logout
-                            </button>
-                        </div>
-                            :
-                            <div className='flex gap-2'>
-                                <button
-                                    onClick={handleNavigateToLogin}
-                                    className="btn btn-sm sm:btn-md btn-outline border-teal-600 text-teal-600  hover:border-teal-600 hover:text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-teal-600"
-                                >
-                                    <LogIn size={18} className="hidden sm:inline-block" />
-                                    Login
-                                </button>
-                                <button onClick={() => navigate('/auth/register')}
-                                    className="btn btn-sm sm:btn-md btn-outline border-teal-600  bg-teal-600 hover:border-white text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-base-100">
-                                    Register
-                                </button>
-                            </div>
+                                            {user.displayName || "User"}
+                                        </span>
+                                    </div>
+                                    <button
+                                        onClick={handleLogout}
+                                        className="btn btn-sm sm:btn-md btn-outline border-teal-600  bg-teal-600 hover:border-white text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-base-100"
+                                    >
+                                        Logout
+                                    </button>
+                                </div>)
+                                :
+                                (<div className='flex gap-2'>
+                                    <button
+                                        onClick={handleNavigateToLogin}
+                                        className="btn btn-sm sm:btn-md btn-outline border-teal-600 text-teal-600  hover:border-teal-600 hover:text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-teal-600"
+                                    >
+                                        <LogIn size={18} className="hidden sm:inline-block" />
+                                        Login
+                                    </button>
+                                    <button onClick={() => navigate('/auth/register')}
+                                        className="btn btn-sm sm:btn-md btn-outline border-teal-600  bg-teal-600 hover:border-white text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-base-100">
+                                        Register
+                                    </button>
+                                </div>)
                     }
 
 
