@@ -8,6 +8,9 @@ import Features from "../HomeLayout/Features/Features";
 import HowItWorks from "../HomeLayout/HowItWorks/HowItWorks";
 import SDGAlignments from "../HomeLayout/SDGAlignments/SDGAlignments";
 import LoadingPage from "../pages/LoadingPage/LoadingPage";
+import UserDashboardPage from "../pages/UserDashboardPage/UserDashboardPage";
+import Dashboard from "../UserDashboardLayout/Dashboard/Dashboard";
+import PrivateRoutes from "./PrivateRoutes";
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -49,4 +52,16 @@ export const router = createBrowserRouter([
             }
         ]
     },
+    {
+        path: "/user",
+        Component: UserDashboardPage,
+        children: [
+            {
+                path: "/user/dashboard",
+                element: <PrivateRoutes>
+                    <Dashboard></Dashboard>
+                </PrivateRoutes>
+            }
+        ]
+    }
 ]);
