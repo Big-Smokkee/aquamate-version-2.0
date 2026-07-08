@@ -10,30 +10,30 @@ const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
-    // const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(true);
 
     const signUpNewUser = (email, password) => {
-        // setLoading(true);
+        setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
     };
 
     const loginExistingUser = (email, password) => {
-        // setLoading(true);
+        setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
     };
 
     const logoutUser = () => {
-        // setLoading(false);
+        setLoading(false);
         return signOut(auth);
     };
 
     const signInWithGoogle = () => {
-        // setLoading(true);
+        setLoading(true);
         return signInWithPopup(auth, googleProvider);
     };
 
     const updateUserProfile = (object) => {
-        // setLoading(true);
+        setLoading(true);
         return updateProfile(auth.currentUser, {
             displayName: object.name,
             photoURL: object.photoURL,
@@ -45,8 +45,9 @@ const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+            setLoading(false);
             setUser(currentUser);
-            // setLoading(false);
+            setLoading(false);
         });
         return () => unsubscribe();
     }, []);
@@ -59,8 +60,8 @@ const AuthProvider = ({ children }) => {
         logoutUser,
         signInWithGoogle,
         updateUserProfile,
-        // loading,
-        // setLoading,
+        loading,
+        setLoading,
         UserPasswordResetEmail
     };
 
