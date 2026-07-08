@@ -24,7 +24,6 @@ const Drawer = () => {
         { name: 'Water Reports', path: '/user/reports', icon: <LineChart size={20} /> },
         { name: 'Alerts', path: '/user/alerts', icon: <BellRing size={20} /> },
         { name: 'Profile', path: '/user/profile', icon: <User size={20} /> },
-        { name: 'Settings', path: '/user/settings', icon: <Settings size={20} /> },
     ];
 
     const handleLogout = () => {
@@ -141,7 +140,7 @@ const Drawer = () => {
                             </span>
                         </div>
                         <div className="flex flex-col">
-                            <p className="text-sm font-semibold text-base-content">Farmer Admin</p>
+                            <p className="text-sm font-semibold text-base-content">{user.displayName}</p>
                             <p className="text-xs text-base-content/60">Pond 1 Active</p>
                         </div>
                     </div>
