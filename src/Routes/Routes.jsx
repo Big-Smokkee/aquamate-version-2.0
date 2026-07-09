@@ -11,6 +11,9 @@ import LoadingPage from "../pages/LoadingPage/LoadingPage";
 import UserDashboardPage from "../pages/UserDashboardPage/UserDashboardPage";
 import Dashboard from "../UserDashboardLayout/Dashboard/Dashboard";
 import PrivateRoutes from "./PrivateRoutes";
+import HistoricalReport from "../UserDashboardLayout/HistoricalReport/HistoricalReport";
+import AlertSection from "../UserDashboardLayout/AlertSection/AlertSection";
+import UserProfile from "../UserDashboardLayout/ProfileSection/UserProfile";
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -61,7 +64,26 @@ export const router = createBrowserRouter([
                 element: <PrivateRoutes>
                     <Dashboard></Dashboard>
                 </PrivateRoutes>
+            },
+            {
+                path: "/user/reports",
+                element: <PrivateRoutes>
+                    <HistoricalReport></HistoricalReport>
+                </PrivateRoutes>
+            },
+            {
+                path: "/user/alerts",
+                element: <PrivateRoutes>
+                    <AlertSection></AlertSection>
+                </PrivateRoutes>
+            },
+            {
+                path: "/user/profile",
+                element: <PrivateRoutes>
+                    <UserProfile></UserProfile>
+                </PrivateRoutes>
             }
+
         ]
     }
 ]);
