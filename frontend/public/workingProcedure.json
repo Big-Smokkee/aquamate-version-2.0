@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Install the Node",
+    "description": "Drop the waterproof Aqua Mate device into your pond. The ESP32 sensors start reading pH, DO, and Temp instantly.",
+    "icon": "Cpu",
+    "gradient": "from-cyan-500 to-blue-500",
+    "shadow": "shadow-blue-500/30"
+  },
+  {
+    "id": 2,
+    "title": "Smart Cloud Sync",
+    "description": "Data is transmitted via WiFi (or GSM) to our secure cloud database, where the system analyzes the water health 24/7.",
+    "icon": "Wifi",
+    "gradient": "from-purple-500 to-indigo-500",
+    "shadow": "shadow-purple-500/30"
+  },
+  {
+    "id": 3,
+    "title": "Instant SMS Alerts",
+    "description": "If parameters hit critical thresholds, you and your workers get an immediate SMS. Prevent the loss before it happens.",
+    "icon": "MessageSquareText",
+    "gradient": "from-emerald-400 to-green-500",
+    "shadow": "shadow-emerald-500/30"
+  }
+]
