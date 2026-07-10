@@ -13,10 +13,10 @@ import { useContext } from 'react';
 import { AuthContext } from '../../provider/AuthProvider';
 import { FaUser } from 'react-icons/fa';
 import { toast } from 'react-hot-toast';
-
+import LoadingPage from '../../pages/LoadingPage/LoadingPage'
 
 const Drawer = () => {
-    const { user, logoutUser, setUser } = useContext(AuthContext);
+    const { user, logoutUser, setUser, loading } = useContext(AuthContext);
     console.log(user);
     const navigate = useNavigate();
     const navItems = [
@@ -38,11 +38,10 @@ const Drawer = () => {
             });
     };
 
-    // // যদি user state এখনো load না হয় → LoadingPage দেখাও
-    // if (user === null) {
-    //     setLoading(true);
-    //     <Loading
-    // }
+    // যদি user state এখনো load না হয় → LoadingPage দেখাও
+    if (loading) {
+        return <LoadingPage></LoadingPage>
+    }
 
     return (
         <div className="drawer lg:drawer-open font-inter min-h-screen">
@@ -124,19 +123,31 @@ const Drawer = () => {
                     {/* Bottom Profile */}
                     <div className="p-3 border-t border-base-200 bg-base-200 rounded-xl flex items-center gap-3 group">
                         <div className="relative">
-                            {user?.photoURL ? (
-                                <img
-                                    src={user.photoURL}
-                                    alt="User"
-                                    className="w-10 h-10 rounded-full border border-emerald-500"
-                                />
-                            ) : (
-                                <div className="w-10 h-10 flex items-center justify-center rounded-full bg-neutral text-neutral-content">
-                                    <FaUser className="text-emerald-500 text-lg" />
-                                </div>
-                            )}
+                            {
+                                loading ? (
+                                    // ফায়ারবেস যখন ইউজার খুঁজছে, তখন এই ছোট ডেইজিইউআই স্পিনারটা দেখাবে (কোনো ফ্লিকারিং হবে না)
+                                    <div className="w-12 flex justify-center items-center">
+                                        <span className="loading loading-spinner text-teal-600 loading-md"></span>
+                                    </div>
+                                ) :
+                                    user?.photoURL ? (
+                                        <img
+                                            src={user.photoURL}
+                                            alt="User"
+                                            className="w-10 h-10 rounded-full border border-emerald-500"
+                                        />
+                                    ) : (
+                                        <div className="w-10 h-10 flex items-center justify-center rounded-full bg-neutral text-neutral-content">
+                                            <FaUser className="text-emerald-500 text-lg" />
+                                        </div>
+                                    )}
                             <span className="absolute left-12 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black text-white text-xs px-2 py-1 rounded">
-                                {user?.displayName || "User"}
+                                {
+                                    loading ? <div className="w-12 flex justify-center items-center">
+                                        <span className="loading loading-spinner text-teal-600 loading-md"></span>
+                                    </div> :
+
+                                        user?.displayName || "User"}
                             </span>
                         </div>
                         <div className="flex flex-col">
