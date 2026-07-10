@@ -57,7 +57,7 @@ const Dashboard = () => {
     );
 
     return (
-        <div className="space-y-10 ">
+        <div className="space-y-10 bg-slate-900 p-4 md:p-6 rounded-2xl raleway">
             {/* Page Header */}
             <div>
                 <h1 className='flex items-center gap-2'>
