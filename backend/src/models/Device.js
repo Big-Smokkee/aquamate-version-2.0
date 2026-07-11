@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
 
 /**
- * DEVICE Model - Maps 1:1 with the provided ER Diagram.
- * Represents the IoT hardware node (ESP32) and its operational status in the pond.
+ * UPDATED DEVICE Model for Classroom/Thesis Demo Multi-tenancy.
+ * Allows a single physical ESP32 hardware to be virtually mapped to multiple distinct users.
  */
 const DeviceSchema = new mongoose.Schema({
-    // deviceId acts as the Primary Key (PK) for the application logic
+    // deviceId remains the Unique Primary Key (e.g., AQM-device-003-2026)
     deviceId: {
         type: String,
         required: [true, 'Device ID is required'],
@@ -13,33 +13,30 @@ const DeviceSchema = new mongoose.Schema({
         trim: true,
         index: true
     },
-    // deviceHardwareId stores the unique MAC Address or hardware token of the ESP32
+    // REMOVED unique: true to allow reusing the same ESP32 MAC address across multiple test users
     deviceHardwareId: {
         type: String,
-        required: [true, 'Device Hardware ID is required'],
-        unique: true,
+        required: [true, 'Device Hardware ID (MAC Address) is required'],
         trim: true
     },
     deviceStatus: {
         type: String,
         required: [true, 'Device status is required'],
-        enum: ['pending', 'active', 'inactive'], // Restricting to valid states
+        enum: ['pending', 'active', 'inactive'],
         default: 'pending'
     },
     registrationDate: {
         type: Date,
-        default: Date.now // Maps to 'registrationDate (datetime)' from ER diagram
+        default: Date.now
     },
-    // adminId acts as a Foreign Key (FK) referencing the ADMIN table (Who verified it)
     adminId: {
         type: String,
         required: [true, 'Admin ID reference is required'],
         index: true
     },
-    // userId acts as a Foreign Key (FK) referencing the USER table (Who owns it)
     userId: {
         type: String,
-        default: null, // Can be null if the device is built but not yet assigned to a farmer
+        default: null,
         index: true
     }
 }, {
