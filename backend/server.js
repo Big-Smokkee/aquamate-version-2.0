@@ -1,3 +1,5 @@
+const userRoutes = require('./src/routes/userRoutes.js');
+
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
@@ -15,6 +17,7 @@ connectDB();
 // --- Middlewares Configuration ---
 app.use(cors()); // Enables cross-origin sharing for your Vite frontend
 app.use(express.json()); // Allows the server to parse JSON payloads automatically
+app.use('/api/users', userRoutes);
 
 // --- Base Health Check Route ---
 app.get('/', (value, res) => {
