@@ -1,5 +1,6 @@
 const userRoutes = require('./src/routes/userRoutes.js');
 const deviceRoutes = require('./src/routes/deviceRoutes');
+const sensorDataRoutes = require('./src/routes/sensorDataRoutes');
 
 const express = require('express');
 const cors = require('cors');
@@ -20,6 +21,7 @@ app.use(cors()); // Enables cross-origin sharing for your Vite frontend
 app.use(express.json()); // Allows the server to parse JSON payloads automatically
 app.use('/api/users', userRoutes);
 app.use('/api/devices', deviceRoutes);
+app.use('/api/sensor-data', sensorDataRoutes);
 
 // --- Base Health Check Route ---
 app.get('/', (value, res) => {
