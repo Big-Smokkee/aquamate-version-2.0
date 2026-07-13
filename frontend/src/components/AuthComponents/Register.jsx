@@ -21,6 +21,9 @@ const Register = () => {
         const email = e.target.email.value;
         const photoURL = e.target.photoURL.value;
         const password = e.target.password.value;
+        const phone = e.target.phone.value;
+        const location = e.target.location.value;
+        const firm = e.target.firm.value;
 
         // Regex: at least 1 uppercase, 1 lowercase, min length 6
         const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z]).{6,}$/;
@@ -38,19 +41,50 @@ const Register = () => {
             .then(res1 => {
                 updateUserProfile(userProfileUpdateObject)
                     .then(() => {
-                        // toast("Registration completed!");
-                        // console.log(res1.user);
-                        setUser(res1.user);
-                        handleNavigation();
+                        // মঙ্গোডিবি ব্যাকএন্ডের জন্য অবজেক্ট তৈরি
+                        const mongoUser = {
+                            firebaseUid: res1.user.uid,
+                            fullName: name,
+                            email: email,
+                            phone: phone,
+                            location: location,
+                            pondName: firm
+                        };
+                        console.log("mongo User (Normal) -> ", mongoUser);
+                        // 🔌 আসল ব্যাকএন্ড এপিআই কল (নিশ্চিত হয়ে নিও ব্যাকএন্ড পোর্ট ৫০00 কিনা)
+                        fetch('http://localhost:5000/api/users/register', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(mongoUser),
+                        })
+                            .then(res => res.json())
+                            .then(data => {
+                                if (data.success) {
+                                    toast("Registration & Database Sync completed!");
+                                    setUser(res1.user);
+                                    handleNavigation();
+                                    console.log("fetch data -> ", data);
+                                } else {
+                                    toast(`Backend error: ${data.message}`);
+                                }
+                            })
+                            .catch(err => {
+                                console.error("MongoDB Sync Error:", err);
+                                toast("Firebase Auth successful, but failed to sync with MongoDB.");
+                                // ব্যাকএন্ড ফেইল করলেও ইউজারকে আটকে না রেখে লগইন করিয়ে দেওয়া ভালো প্র্যাকটিস
+                                setUser(res1.user);
+                                handleNavigation();
+                            });
                     })
                     .catch((err) => {
-                        // toast("There was a problem in creating the user profile");
+                        toast("There was a problem in creating the user profile");
                         console.log(err);
-                        return;
                     })
             })
             .catch(err => {
-                // toast("Error in registration");
+                toast("Error in registration");
                 console.log(err.message);
             })
 
@@ -60,11 +94,43 @@ const Register = () => {
         console.log("submitted");
         signInWithGoogle()
             .then(res => {
-                const user = res.user
-                toast("Register Successful!");
-                console.log(user);
-                setUser(user);
-                handleNavigation();
+                const user = res.user;
+
+                // গুগল প্রোফাইল থেকে ডাটা নিয়ে ব্যাকএন্ড অবজেক্ট তৈরি
+                const mongoUser = {
+                    firebaseUid: user.uid,
+                    fullName: user.displayName || "Aqua Mate Farmer",
+                    email: user.email,
+                    phone: user.phoneNumber || "",
+                    location: "", // গুগল সাইন-আপে লোকেশন থাকে না, তাই ফাকা রাখলাম
+                    pondName: "My Tilapia Pond" // স্কিমার ডিফল্ট ভ্যালু অনুযায়ী
+                };
+                console.log("mongo User -> ", mongoUser);
+                // 🔌 গুগল ইউজারের ডাটা মঙ্গোডিবি-তে সিঙ্ক করা
+                fetch('http://localhost:5000/api/users/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(mongoUser),
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            toast("Google Register & Sync Successful!");
+                            setUser(user);
+                            handleNavigation();
+                            console.log("fetch daatta -> ", data);
+                        } else {
+                            toast(`Sync failed: ${data.message}`);
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Google MongoDB Sync Error:", err);
+                        toast("Google login successful, but failed to sync database.");
+                        setUser(user);
+                        handleNavigation();
+                    });
             })
             .catch(err => {
                 toast("Error in registration");
