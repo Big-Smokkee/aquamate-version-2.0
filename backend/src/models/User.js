@@ -47,6 +47,13 @@ const UserSchema = new mongoose.Schema({
         default: null,
         index: true // Indexed for fast filtering of users based on device assignment
     },
+    // deviceStatus tracks whether the admin has approved this user's device
+    deviceStatus: {
+        type: String,
+        enum: ['pending', 'active'],
+        default: 'pending',
+        index: true
+    },
     createdAt: {
         type: Date,
         default: Date.now // Maps to 'createdAt (datetime)' from ER diagram
