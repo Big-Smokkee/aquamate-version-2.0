@@ -57,6 +57,92 @@ const logSensorData = async (req, res) => {
     }
 };
 
+/**
+ * @desc    Get the absolute LATEST single sensor reading for a device
+ * @route   GET /api/sensor-data/latest/:deviceId
+ * @access  Public
+ */
+const getLatestSensorData = async (req, res) => {
+    try {
+        const { deviceId } = req.params;
+
+        // ১. ডাটাবেজ থেকে এই ডিভাইসের সবচেয়ে লেটেস্ট (সর্বশেষ) ১টি রেকর্ড নিয়ে আসা
+        const latestData = await SensorData.findOne({ deviceId: deviceId.trim() })
+            .sort({ timestamp: -1 }); // -1 মানে Descending বা সবচেয়ে নতুন ডাটা আগে
+
+        if (!latestData) {
+            return res.status(404).json({
+                success: false,
+                message: `No sensor data found for Device ID: ${deviceId}`
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: 'Latest sensor data fetched successfully',
+            data: latestData
+        });
+
+    } catch (error) {
+        console.error('Fetch Latest Sensor Data Error:', error.message);
+        res.status(500).json({
+            success: false,
+            message: 'Server error while fetching latest sensor data.',
+            error: error.message
+        });
+    }
+};
+
+/**
+ * @desc    Get historical sensor data with optional date filtering (Default: Last 7 days)
+ * @route   GET /api/sensor-data/history/:deviceId
+ * @access  Public
+ */
+const getHistoricalSensorData = async (req, res) => {
+    try {
+        const { deviceId } = req.params;
+        const { startDate, endDate } = req.query; // কুয়েরি প্যারামিটার থেকে ডেট নেওয়া
+
+        let query = { deviceId: deviceId.trim() };
+
+        // যদি ইউজার ফ্রন্টএন্ড থেকে ডেট ফিল্টার পাঠায়
+        if (startDate || endDate) {
+            query.timestamp = {};
+            if (startDate) {
+                query.timestamp.$gte = new Date(startDate + "T00:00:00.000Z"); // ঐ দিনের শুরু থেকে
+            }
+            if (endDate) {
+                query.timestamp.$lte = new Date(endDate + "T23:59:59.999Z"); // ঐ দিনের শেষ পর্যন্ত
+            }
+        } else {
+            // যদি কোনো ডেট না পাঠায়, তবে ডিফল্ট হিসেবে বিগত ৭ দিনের ডাটা দেখাবে
+            const sevenDaysAgo = new Date();
+            sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+            query.timestamp = { $gte: sevenDaysAgo };
+        }
+
+        // ডাটাবেজ থেকে কুয়েরি অনুযায়ী ওল্ড-টু-নিউ (Ascending) সর্ট করে ডাটা আনা (চার্টের সুবিধার জন্য)
+        const historyData = await SensorData.find(query).sort({ timestamp: 1 });
+
+        res.status(200).json({
+            success: true,
+            count: historyData.length,
+            message: 'Historical sensor data fetched successfully',
+            data: historyData
+        });
+
+    } catch (error) {
+        console.error('Fetch Historical Sensor Data Error:', error.message);
+        res.status(500).json({
+            success: false,
+            message: 'Server error while fetching historical sensor data.',
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
-    logSensorData
+    logSensorData,
+    getLatestSensorData,
+    getHistoricalSensorData
 };
