@@ -14,6 +14,8 @@ import PrivateRoutes from "./PrivateRoutes";
 import HistoricalReport from "../UserDashboardLayout/HistoricalReport/HistoricalReport";
 import AlertSection from "../UserDashboardLayout/AlertSection/AlertSection";
 import UserProfile from "../UserDashboardLayout/ProfileSection/UserProfile";
+import AdminRoute from "./AdminRoute";
+import AdminDashboard from "../pages/AdminDashboard/AdminDashboard";
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -85,5 +87,13 @@ export const router = createBrowserRouter([
             }
 
         ]
+    },
+    {
+        path: "/admin/dashboard",
+        element: (
+            <AdminRoute>
+                <AdminDashboard />
+            </AdminRoute>
+        )
     }
 ]);
