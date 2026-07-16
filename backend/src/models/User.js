@@ -50,7 +50,7 @@ const UserSchema = new mongoose.Schema({
     // deviceStatus tracks whether the admin has approved this user's device
     deviceStatus: {
         type: String,
-        enum: ['pending', 'active'],
+        enum: ['pending', 'active', 'blocked'],
         default: 'pending',
         index: true
     },
