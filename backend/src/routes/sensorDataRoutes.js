@@ -1,8 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const { logSensorData } = require('../controllers/sensorDataController');
+const { logSensorData, getLatestSensorData, getHistoricalSensorData } = require('../controllers/sensorDataController');
 
-// ESP32 এই এন্ডপয়েন্টে POST রিকোয়েস্ট পাঠাবে
+// ১. সেন্সর ডাটা পুশ করার রাউট (Task 3)
 router.post('/log', logSensorData);
+
+// ২. লেটেস্ট ১টি ডাটা তুলে আনার রাউট (Task 4 - Dashboard-এর জন্য)
+router.get('/latest/:deviceId', getLatestSensorData);
+
+// ৩. হিস্টোরি ডাটা তুলে আনার রাউট (Task 4 - Report-এর জন্য)
+router.get('/history/:deviceId', getHistoricalSensorData);
 
 module.exports = router;
