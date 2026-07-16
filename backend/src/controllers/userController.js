@@ -1,10 +1,31 @@
 const User = require('../models/User');
-
+const crypto = require('crypto'); // ডিভাইস আইডির জন্য ৪ ডিজিটের হেক্স জেনারেট করবে
 /**
  * @desc    Register / Sync Firebase User Profile with MongoDB
  * @route   POST /api/users/register
  * @access  Public (Called right after Firebase Auth success)
  */
+
+/**
+ * Helper: Generates a unique, masked Device ID: AQM-[4-char hex]-2026
+ * Checks DB to ensure no duplicate ID is generated.
+ */
+const generateUniqueDeviceId = async () => {
+    let isUnique = false;
+    let generatedId = '';
+
+    while (!isUnique) {
+        const randomHex = crypto.randomBytes(2).toString('hex').toUpperCase(); // যেমন: B4F9
+        generatedId = `AQM-${randomHex}-2026`;
+
+        const existingUser = await User.findOne({ deviceId: generatedId });
+        if (!existingUser) {
+            isUnique = true;
+        }
+    }
+    return generatedId;
+};
+
 const registerOrSyncUser = async (req, res) => {
     try {
         // ফ্রন্টএন্ড থেকে আসা ডাটা ডিস্ট্রাকচারিং
@@ -29,14 +50,19 @@ const registerOrSyncUser = async (req, res) => {
             });
         }
 
-        // স্কিমা অনুযায়ী নতুন ইউজার অবজেক্ট তৈরি
+        // ডাইনামিক ডিভাইস আইডি জেনারেশন
+        const generatedDeviceId = await generateUniqueDeviceId();
+
+        // স্কিমা অনুযায়ী নতুন ইউজার অবজেক্ট তৈরি
         user = new User({
             firebaseUid,
             fullName,
             email,
             phone: phone || "",
             location: location || "",
-            pondName: pondName || "My Tilapia Pond" // ফ্রন্টএন্ড খালি থাকলে স্কিমার ডি符合 ভ্যালু নেবে
+            pondName: pondName || "My Tilapia Pond",
+            deviceId: generatedDeviceId, // অটো-জেনারেটেড আইডি অ্যাসাইন হলো
+            deviceStatus: 'pending'      // নতুন ইউজার ডিফল্টভাবে 'pending' থাকবে
         });
 
         // ডাটাবেজে সেভ করা
@@ -58,6 +84,67 @@ const registerOrSyncUser = async (req, res) => {
     }
 };
 
+// ১. এডমিন টেবিলের জন্য সব ইউজারের ডিভাইস ডেটা নিয়ে আসা
+const getAllDevicesForAdmin = async (req, res) => {
+    try {
+        // ডাটাবেজ থেকে শুধু প্রয়োজনীয় ফিল্ডগুলো ফিল্টার করে আনব
+        const devices = await User.find({}, 'fullName email deviceId deviceStatus pondName');
+        res.status(200).json({ success: true, data: devices });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+
+// ২. এডমিনের ক্লিকে ডিভাইসের স্ট্যাটাস (active/pending/blocked) আপডেট করা
+const updateDeviceStatus = async (req, res) => {
+    try {
+        const { deviceId, status } = req.body; // status = 'active', 'pending' or 'blocked'
+
+        if (!['active', 'pending', 'blocked'].includes(status)) {
+            return res.status(400).json({ success: false, message: 'Invalid status value' });
+        }
+
+        const updatedUser = await User.findOneAndUpdate(
+            { deviceId },
+            { deviceStatus: status },
+            { new: true }
+        );
+
+        if (!updatedUser) {
+            return res.status(404).json({ success: false, message: 'Device not found' });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: `Device status successfully updated to ${status}!`,
+            data: updatedUser
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+const getUserProfile = async (req, res) => {
+    try {
+        const user = await User.findOne({ firebaseUid: req.user.uid });
+
+        if (!user) {
+            return res.status(404).json({ success: false, message: "User not found in Database" });
+        }
+
+        // 🎯 'user' এবং 'data' দুটোতেই ডাটা পাঠাচ্ছি যাতে কোনো ফ্রন্টএন্ড না ভাঙে
+        res.status(200).json({
+            success: true,
+            user: user,  // Drawer এর জন্য সেফটি
+            data: user   // Dashboard এবং স্ট্যান্ডার্ড রেস্ট এপিআই ফরম্যাটের জন্য সেফটি
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 module.exports = {
-    registerOrSyncUser
+    registerOrSyncUser,
+    getAllDevicesForAdmin,
+    updateDeviceStatus,
+    getUserProfile
 };
