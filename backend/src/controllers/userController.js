@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const Device = require('../models/Device');
 const crypto = require('crypto'); // ডিভাইস আইডির জন্য ৪ ডিজিটের হেক্স জেনারেট করবে
 /**
  * @desc    Register / Sync Firebase User Profile with MongoDB
@@ -113,7 +114,11 @@ const updateDeviceStatus = async (req, res) => {
         if (!updatedUser) {
             return res.status(404).json({ success: false, message: 'Device not found' });
         }
-
+        await Device.findOneAndUpdate(
+            { deviceId },
+            { deviceStatus: status, userEmail: updatedUser.email },
+            { upsert: true, new: true }
+        );
         res.status(200).json({
             success: true,
             message: `Device status successfully updated to ${status}!`,
@@ -125,20 +130,70 @@ const updateDeviceStatus = async (req, res) => {
 };
 const getUserProfile = async (req, res) => {
     try {
-        const user = await User.findOne({ firebaseUid: req.user.uid });
+        const firebaseUid = req.user.firebaseUid || req.user.uid;
+        const email = req.user.email;
 
-        if (!user) {
-            return res.status(404).json({ success: false, message: "User not found in Database" });
+        let userDoc = await User.findOne({
+            $or: [{ firebaseUid }, { email }]
+        });
+
+        if (!userDoc) {
+            return res.status(404).json({
+                success: false,
+                message: 'User profile not found.'
+            });
         }
 
-        // 🎯 'user' এবং 'data' দুটোতেই ডাটা পাঠাচ্ছি যাতে কোনো ফ্রন্টএন্ড না ভাঙে
         res.status(200).json({
             success: true,
-            user: user,  // Drawer এর জন্য সেফটি
-            data: user   // Dashboard এবং স্ট্যান্ডার্ড রেস্ট এপিআই ফরম্যাটের জন্য সেফটি
+            data: userDoc
         });
     } catch (error) {
-        res.status(500).json({ success: false, message: error.message });
+        console.error('Fetch Profile Error:', error.message);
+        res.status(500).json({ success: false, message: 'Server error while fetching profile.' });
+    }
+};
+
+/**
+ * @desc    Update user profile & requesting device linking
+ * @route   PATCH /api/users/profile
+ * @access  Private (Firebase Auth)
+ */
+const updateUserProfile = async (req, res) => {
+    try {
+        const firebaseUid = req.user.firebaseUid || req.user.uid;
+        const email = req.user.email;
+        const { phone, location, pondName, newDeviceId } = req.body;
+
+        const updateData = {};
+        if (phone !== undefined) updateData.phone = phone;
+        if (location !== undefined) updateData.location = location;
+        if (pondName !== undefined) updateData.pondName = pondName;
+
+        // Device Binding Request
+        if (newDeviceId) {
+            updateData.deviceId = newDeviceId.trim();
+            updateData.deviceStatus = 'pending'; // Requires admin approval
+        }
+
+        const updatedUser = await User.findOneAndUpdate(
+            { $or: [{ firebaseUid }, { email }] },
+            { $set: updateData },
+            { new: true, runValidators: true }
+        );
+
+        if (!updatedUser) {
+            return res.status(404).json({ success: false, message: 'User profile not found.' });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: 'Profile updated successfully!',
+            data: updatedUser
+        });
+    } catch (error) {
+        console.error('Update Profile Error:', error.message);
+        res.status(500).json({ success: false, message: 'Server error while updating profile.' });
     }
 };
 
@@ -146,5 +201,6 @@ module.exports = {
     registerOrSyncUser,
     getAllDevicesForAdmin,
     updateDeviceStatus,
-    getUserProfile
+    getUserProfile,
+    updateUserProfile
 };
