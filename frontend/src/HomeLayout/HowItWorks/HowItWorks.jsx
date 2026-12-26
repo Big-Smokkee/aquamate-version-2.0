@@ -1,10 +1,24 @@
-
 import { Cpu, Wifi, MessageSquareText, BicepsFlexed } from 'lucide-react';
 import HowItWork from '../../components/HomeComponets/HowItWork/HowItWork';
 import { useLoaderData } from 'react-router';
+import { useState, useEffect } from 'react';
 
 const HowItWorks = () => {
-    const steps = useLoaderData();
+    const loaderSteps = useLoaderData();
+    const [steps, setSteps] = useState(loaderSteps || []);
+
+    // 🎯 Landing Page Fallback Fetching
+    useEffect(() => {
+        if (!loaderSteps || loaderSteps.length === 0) {
+            fetch('/workingProcedure.json')
+                .then(res => res.json())
+                .then(data => setSteps(data))
+                .catch(err => console.error("Error fetching workingProcedure:", err));
+        } else {
+            setSteps(loaderSteps);
+        }
+    }, [loaderSteps]);
+
     return (
         <section className="py-20 bg-base-100 relative overflow-hidden" id="how-it-works">
             {/* Decorative background blur to make it vibrant */}
@@ -33,7 +47,7 @@ const HowItWorks = () => {
                     {/* Desktop Connecting Line (Hidden on mobile) */}
                     <div className="hidden md:block absolute top-1/4 left-[10%] right-[10%] h-1 bg-linear-to-r from-blue-100 via-purple-100 to-emerald-100 -z-10 rounded-full translate-y-2"></div>
                     {
-                        steps.map(step => <HowItWork step={step} key={step.id}></HowItWork>)
+                        steps && steps.map(step => <HowItWork step={step} key={step.id}></HowItWork>)
                     }
 
                 </div>
