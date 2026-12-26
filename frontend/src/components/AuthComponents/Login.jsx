@@ -1,55 +1,59 @@
-import React, { use } from "react";
+import React, { useContext } from "react";
 import { FcGoogle } from "react-icons/fc";
-// import { Link, useLocation, useNavigate } from "react-router";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthProvider";
-import toast from "react-hot-toast";
+import { showSuccess, showConfirm } from "../../utilities/swal";
 
 const Login = () => {
-    const { setUser, loginExistingUser, signInWithGoogle } = use(AuthContext);
-    // console.log(user);
-    // const location = useLocation();
-    // console.log(location);
-    // const navigate = useNavigate();
-    // const handleNavigation = () => {
-    //     navigate(`${location.state ? location.state : "/"}`)
-    // }
-    // const [email, setEmail] = useState("");
-    // const [showPassword, setShowPassword] = useState(false);
+    const { setUser, loginExistingUser, signInWithGoogle } = useContext(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    // track previous route (if any) or fallback to dashboard
+    const from = location.state?.from?.pathname || "/user/dashboard";
+
     const handleLogin = (e) => {
         e.preventDefault();
         const email = e.target.email.value;
         const password = e.target.password.value;
-        console.log("sad");
+
         loginExistingUser(email, password)
             .then(res => {
-                const user = res.user
-                toast("Login Successful!");
+                const user = res.user;
                 setUser(user);
-                // handleNavigation();
+
+                // ✅ SweetAlert2 toast success
+                showSuccess("Login Successful", "Redirecting to your dashboard...");
+
+                // navigate to previous route or dashboard
+                navigate(from, { replace: true });
             })
             .catch(err => {
-                toast("Invalid Credintial");
-                console.log(err.message);
-            })
-    }
+                // ❌ SweetAlert2 error toast
+                showConfirm("Login Failed", err.message, "Try Again");
+                console.error(err.message);
+            });
+    };
 
     const handleGoogleSignIn = (e) => {
         e.preventDefault();
-        console.log("submitted");
         signInWithGoogle()
             .then(res => {
                 const user = res.user;
-                toast("Login Successful!");
-                // console.log(user);
                 setUser(user);
-                // handleNavigation();
+
+                // ✅ SweetAlert2 toast success
+                showSuccess("Login Successful", "Redirecting to your dashboard...");
+
+                // navigate to previous route or dashboard
+                navigate(from, { replace: true });
             })
             .catch(err => {
-                toast("Invalid Credintial");
-                console.log(err.message);
-            })
-    }
+                // ❌ SweetAlert2 error toast
+                showConfirm("Login Failed", err.message, "Try Again");
+                console.error(err.message);
+            });
+    };
 
     return (
         <section className="hero min-h-screen bg-base-200">
@@ -78,6 +82,7 @@ const Login = () => {
                                     type="email"
                                     className="input input-bordered w-full rounded-lg focus:ring-2 focus:ring-emerald-400"
                                     placeholder="Enter your email"
+                                    required
                                 />
                             </div>
 
@@ -88,6 +93,7 @@ const Login = () => {
                                     type="password"
                                     className="input input-bordered w-full rounded-lg focus:ring-2 focus:ring-emerald-400"
                                     placeholder="Enter your password"
+                                    required
                                 />
                             </div>
 
@@ -100,15 +106,19 @@ const Login = () => {
 
                             {/* Login button */}
                             <button
+                                type="submit"
                                 className="btn w-full btn-outline border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-white rounded-xl font-semibold transition-all duration-300 shadow-sm"
                             >
                                 Login
                             </button>
-                            {/* googel login button  */}
-                            <button onClick={handleGoogleSignIn}
+
+                            {/* Google login button */}
+                            <button
+                                onClick={handleGoogleSignIn}
+                                type="button"
                                 className="btn w-full btn-outline border-teal-600 hover:text-teal-600 hover:bg-base-100 bg-teal-600 text-white rounded-xl font-semibold transition-all duration-300 shadow-sm"
                             >
-                                <span><FcGoogle></FcGoogle></span>
+                                <span><FcGoogle /></span>
                                 Login With Google
                             </button>
 
