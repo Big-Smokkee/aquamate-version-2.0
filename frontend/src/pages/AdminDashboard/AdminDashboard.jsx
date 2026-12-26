@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../../provider/AuthProvider';
+import Swal from 'sweetalert2';
 
 
 
 const AdminDashboard = () => {
     // ১. AuthContext থেকে গ্লোবাল user অবজেক্টটা নিয়ে আসলাম
-    const { user } = useContext(AuthContext);
+    const { user, logoutUser } = useContext(AuthContext);
 
     const [devices, setDevices] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -84,21 +85,52 @@ const AdminDashboard = () => {
     // ফায়ারবেজ লগইন বা ডাটা ফেচিং যেকোনো একটা লোড হলে স্পিনার দেখাবে
     if (loading) return <div className="flex justify-center items-center h-screen"><span className="loading loading-spinner loading-lg text-primary"></span></div>;
 
+    const handleLogout = () => {
+        logoutUser()
+            .then(() => {
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Logout Successfull",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            })
+            .catch((err) => {
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Something went wrong!",
+                });
+                console.log(err);
+            })
+    }
+
     return (
         <div className="p-6 max-w-7xl mx-auto bg-base-100 min-h-screen">
 
             {/* 📊 হেডার ও ফিল্টার */}
             <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 bg-base-200 p-4 rounded-xl shadow-sm">
                 <div>
-                    <h1 className="text-2xl font-bold text-primary">AquaMate Admin Dashboard</h1>
-                    <p className="text-sm text-base-content/70">Welcome, {user?.displayName || 'Admin'} | Manage IoT smart devices</p>
+                    <h1 className="text-2xl font-bold text-teal-600">AquaMate Admin Dashboard</h1>
+                    <p className="text-sm text-base-content/70">
+                        Welcome, {user?.displayName || 'Admin'} | Manage IoT smart devices
+                    </p>
                 </div>
 
-                <div className="tabs tabs-boxed">
-                    <button onClick={() => setFilter('all')} className={`tab ${filter === 'all' ? 'tab-active' : ''}`}>All ({devices.length})</button>
-                    <button onClick={() => setFilter('pending')} className={`tab ${filter === 'pending' ? 'tab-active text-warning' : ''}`}>Pending</button>
-                    <button onClick={() => setFilter('active')} className={`tab ${filter === 'active' ? 'tab-active text-success' : ''}`}>Active</button>
-                    <button onClick={() => setFilter('blocked')} className={`tab ${filter === 'blocked' ? 'tab-active text-error' : ''}`}>Blocked</button>
+                <div className="flex items-center gap-2">
+                    <div className="tabs tabs-boxed">
+                        <button onClick={() => setFilter('all')} className={`tab ${filter === 'all' ? 'tab-active' : ''}`}>All ({devices.length})</button>
+                        <button onClick={() => setFilter('pending')} className={`tab ${filter === 'pending' ? 'tab-active text-warning' : ''}`}>Pending</button>
+                        <button onClick={() => setFilter('active')} className={`tab ${filter === 'active' ? 'tab-active text-success' : ''}`}>Active</button>
+                        <button onClick={() => setFilter('blocked')} className={`tab ${filter === 'blocked' ? 'tab-active text-error' : ''}`}>Blocked</button>
+                    </div>
+                    <button
+                        onClick={handleLogout}
+                        className="btn btn-error btn-sm text-white rounded-xl shadow-sm hover:bg-red-600"
+                    >
+                        Logout
+                    </button>
                 </div>
             </div>
 
