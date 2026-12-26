@@ -1,11 +1,22 @@
 import SDGAlignment from '../../components/HomeComponets/SDGAlignment/SDGAlignment';
 import { Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useLoaderData } from 'react-router';
 
 
 const SDGAlignments = () => {
-
     const SDGData = useLoaderData();
+    const [sdgData, setSdgData] = useState(SDGData || []);
+    useEffect(() => {
+        if (!SDGData || SDGData.length === 0) {
+            fetch('/SDG.json')
+                .then(res => res.json())
+                .then(data => setSdgData(data))
+                .catch(err => console.error("Error fetching featureData:", err));
+        } else {
+            setSdgData(SDGData);
+        }
+    }, [SDGData]); // ⬅️ removed setFeatureData from deps
     return (
         < section className="py-20 bg-base-100" id="impact-sdg" >
             <div className="container mx-auto px-6 lg:px-12">
@@ -29,7 +40,7 @@ const SDGAlignments = () => {
                 {/* SDG Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     {
-                        SDGData.map(sdg => <SDGAlignment sdg={sdg} key={sdg.sdgNumber}></SDGAlignment>)
+                        sdgData.map(sdg => <SDGAlignment sdg={sdg} key={sdg.sdgNumber}></SDGAlignment>)
                     }
                 </div>
 
