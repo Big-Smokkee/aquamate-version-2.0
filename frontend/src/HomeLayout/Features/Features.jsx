@@ -1,15 +1,26 @@
-
-
 import Feature from '../../components/HomeComponets/Feature/Feature';
 import { Shield } from 'lucide-react';
 import { useLoaderData } from 'react-router';
+import { useState, useEffect } from 'react';
 
 const Features = () => {
-    // const featureData = use(featurePromise);
-    const featureData = useLoaderData();
-    console.log(featureData);
+    const loaderData = useLoaderData();
+    const [featureData, setFeatureData] = useState(loaderData || []);
+
+    // 🎯 Landing Page Fallback Fetching
+    useEffect(() => {
+        if (!loaderData || loaderData.length === 0) {
+            fetch('/featureData.json')
+                .then(res => res.json())
+                .then(data => setFeatureData(data))
+                .catch(err => console.error("Error fetching featureData:", err));
+        } else {
+            setFeatureData(loaderData);
+        }
+    }, [loaderData]); // ⬅️ removed setFeatureData from deps
+
     return (
-        <section className="py-24 bg-base-100 relative overflow-hidden" id="features">
+        <section className="py-24 bg-base-200 relative overflow-hidden" id="features">
 
             <div className="container mx-auto px-6 lg:px-12 relative z-10">
 
@@ -30,7 +41,7 @@ const Features = () => {
                 {/* Features Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
                     {
-                        featureData.map(feature => <Feature feature={feature} key={feature.id}></Feature>)
+                        featureData && featureData.map(feature => <Feature feature={feature} key={feature.id}></Feature>)
                     }
                 </div>
 
