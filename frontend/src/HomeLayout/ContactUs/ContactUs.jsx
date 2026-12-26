@@ -3,7 +3,7 @@ import { PhoneCall, MapPin, Send } from 'lucide-react';
 
 const ContactUs = () => {
     return (
-        <section className="py-20 bg-base-100" id="contact">
+        <section className="py-20 bg-base-200" id="contact">
             <div className="container mx-auto px-6 lg:px-12">
                 <div className="bg-success/5 rounded-[3rem] p-8 lg:p-14 border border-primary/10 flex flex-col lg:flex-row gap-12 items-center shadow-sm">
 
