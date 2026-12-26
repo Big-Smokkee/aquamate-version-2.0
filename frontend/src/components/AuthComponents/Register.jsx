@@ -1,17 +1,18 @@
-import { use, useState } from "react";
+import { useContext, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthProvider";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import toast from "react-hot-toast";
-
+import { showSuccess, showConfirm } from "../../utilities/swal";
 const Register = () => {
-    const { setUser, signUpNewUser, signInWithGoogle, updateUserProfile } = use(AuthContext);
+    const { setUser, signUpNewUser, signInWithGoogle, updateUserProfile } = useContext(AuthContext);
     const [error, setError] = useState(false);
     const navigate = useNavigate();
-    const handleNavigation = () => {
-        navigate('/');
-    }
+    const location = useLocation();
+
+    // track previous route or fallback
+    const from = location.state?.from?.pathname || "/user/dashboard";
+
     const [showPassword, setShowPassword] = useState(false);
 
     const handleRegister = (e) => {
@@ -22,121 +23,108 @@ const Register = () => {
         const photoURL = e.target.photoURL.value;
         const password = e.target.password.value;
         const phone = e.target.phone.value;
-        const location = e.target.location.value;
+        const locationVal = e.target.location.value;
         const firm = e.target.firm.value;
 
         // Regex: at least 1 uppercase, 1 lowercase, min length 6
         const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z]).{6,}$/;
         if (!passwordRegex.test(password)) {
             setError(true);
+            showConfirm("Weak Password", "Password must contain uppercase, lowercase and be at least 6 characters.", "Try Again");
             return;
         }
         setError(false);
 
-        const userProfileUpdateObject = {
-            name,
-            photoURL
-        }
+        const userProfileUpdateObject = { name, photoURL };
+
         signUpNewUser(email, password)
             .then(res1 => {
                 updateUserProfile(userProfileUpdateObject)
                     .then(() => {
-                        // মঙ্গোডিবি ব্যাকএন্ডের জন্য অবজেক্ট তৈরি
                         const mongoUser = {
                             firebaseUid: res1.user.uid,
                             fullName: name,
                             email: email,
                             phone: phone,
-                            location: location,
+                            location: locationVal,
                             pondName: firm
                         };
-                        console.log("mongo User (Normal) -> ", mongoUser);
-                        // 🔌 আসল ব্যাকএন্ড এপিআই কল (নিশ্চিত হয়ে নিও ব্যাকএন্ড পোর্ট ৫০00 কিনা)
-                        fetch('http://localhost:5000/api/users/register', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
+
+                        fetch("http://localhost:5000/api/users/register", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
                             body: JSON.stringify(mongoUser),
                         })
                             .then(res => res.json())
                             .then(data => {
                                 if (data.success) {
-                                    toast("Registration & Database Sync completed!");
+                                    showSuccess("Registration Successful", "Database sync completed!");
                                     setUser(res1.user);
-                                    handleNavigation();
-                                    console.log("fetch data -> ", data);
+                                    navigate(from, { replace: true });
                                 } else {
-                                    toast(`Backend error: ${data.message}`);
+                                    showConfirm("Backend Error", data.message, "Retry");
                                 }
                             })
                             .catch(err => {
                                 console.error("MongoDB Sync Error:", err);
-                                toast("Firebase Auth successful, but failed to sync with MongoDB.");
-                                // ব্যাকএন্ড ফেইল করলেও ইউজারকে আটকে না রেখে লগইন করিয়ে দেওয়া ভালো প্র্যাকটিস
+                                showConfirm("Sync Failed", "Auth successful, but failed to sync with Database.", "Continue");
                                 setUser(res1.user);
-                                handleNavigation();
+                                navigate(from, { replace: true });
                             });
                     })
-                    .catch((err) => {
-                        toast("There was a problem in creating the user profile");
-                        console.log(err);
-                    })
+                    .catch(err => {
+                        showConfirm("Profile Error", "There was a problem creating the user profile.", "Retry");
+                        console.error(err);
+                    });
             })
             .catch(err => {
-                toast("Error in registration");
-                console.log(err.message);
-            })
+                showConfirm("Registration Error", err.message, "Retry");
+                console.error(err.message);
+            });
+    };
 
-    }
     const handleGoogleSignup = (e) => {
         e.preventDefault();
-        console.log("submitted");
         signInWithGoogle()
             .then(res => {
                 const user = res.user;
 
-                // গুগল প্রোফাইল থেকে ডাটা নিয়ে ব্যাকএন্ড অবজেক্ট তৈরি
                 const mongoUser = {
                     firebaseUid: user.uid,
                     fullName: user.displayName || "Aqua Mate Farmer",
                     email: user.email,
                     phone: user.phoneNumber || "",
-                    location: "", // গুগল সাইন-আপে লোকেশন থাকে না, তাই ফাকা রাখলাম
-                    pondName: "My Tilapia Pond" // স্কিমার ডিফল্ট ভ্যালু অনুযায়ী
+                    location: "",
+                    pondName: "My Tilapia Pond"
                 };
-                console.log("mongo User -> ", mongoUser);
-                // 🔌 গুগল ইউজারের ডাটা মঙ্গোডিবি-তে সিঙ্ক করা
-                fetch('http://localhost:5000/api/users/register', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
+
+                fetch("http://localhost:5000/api/users/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(mongoUser),
                 })
                     .then(res => res.json())
                     .then(data => {
                         if (data.success) {
-                            toast("Google Register & Sync Successful!");
+                            showSuccess("Google Registration Successful", "Database sync completed!");
                             setUser(user);
-                            handleNavigation();
-                            console.log("fetch daatta -> ", data);
+                            navigate(from, { replace: true });
                         } else {
-                            toast(`Sync failed: ${data.message}`);
+                            showConfirm("Sync Failed", data.message, "Retry");
                         }
                     })
                     .catch(err => {
                         console.error("Google MongoDB Sync Error:", err);
-                        toast("Google login successful, but failed to sync database.");
+                        showConfirm("Sync Failed", "Google login successful, but failed to sync database.", "Continue");
                         setUser(user);
-                        handleNavigation();
+                        navigate(from, { replace: true });
                     });
             })
             .catch(err => {
-                toast("Error in registration");
-                console.log(err.message);
-            })
-    }
+                showConfirm("Google Registration Error", err.message, "Retry");
+                console.error(err.message);
+            });
+    };
     return (
         <section className="hero min-h-screen bg-base-200 px-4">
             <div className="hero-content flex-col lg:flex-row-reverse gap-12">
