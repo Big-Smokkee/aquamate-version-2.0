@@ -1,6 +1,7 @@
 const userRoutes = require('./src/routes/userRoutes.js');
 const deviceRoutes = require('./src/routes/deviceRoutes');
 const sensorDataRoutes = require('./src/routes/sensorDataRoutes');
+const alertRoutes = require('./src/routes/alertRoutes');
 
 const express = require('express');
 const cors = require('cors');
@@ -22,7 +23,7 @@ app.use(express.json()); // Allows the server to parse JSON payloads automatical
 app.use('/api/users', userRoutes);
 app.use('/api/devices', deviceRoutes);
 app.use('/api/sensor-data', sensorDataRoutes);
-
+app.use('/api/alerts', alertRoutes);
 // --- Base Health Check Route ---
 app.get('/', (value, res) => {
     res.status(200).json({

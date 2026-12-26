@@ -1,84 +1,198 @@
-import React, { use, useState } from 'react';
-import { User, Mail, Phone, MapPin, Layers, Cpu, CheckCircle2, Clock, ShieldAlert, Save } from 'lucide-react';
+import React, { useState, useEffect, useContext } from 'react';
+import {
+    User,
+    Mail,
+    Phone,
+    MapPin,
+    Layers,
+    Cpu,
+    CheckCircle2,
+    Clock,
+    ShieldAlert,
+    Save,
+    Loader2,
+    AlertCircle,
+    Calendar
+} from 'lucide-react';
 import { AuthContext } from '../../provider/AuthProvider';
 
 const UserProfile = () => {
-    const { user } = use(AuthContext);
-    // --- 1. Maps directly to USER Entity in your ER Diagram ---
-    const [userData, setUserData] = useState({
-        userId: "USR-77321",
-        firebaseAuthId: "fb_init_user_abc123", // Kept for Firebase Auth linking
-        fullName: "MD Fardin Faraz",
-        email: "fardin.faraz@example.com",
-        phone: "+880 1712-XXXXXX",
-        location: "Cumilla, Bangladesh",
-        pondName: "Tilapia Sector Alpha-01",
-    });
+    const { user } = useContext(AuthContext);
 
-    // --- 2. Maps directly to DEVICE Entity in your ER Diagram ---
-    const [deviceData, setDeviceData] = useState({
-        deviceId: "DEV-9941",
-        deviceHardwareId: "AM-NODE-882C", // The ESP32 identifier
-        deviceStatus: "Pending Approval", // Options: "Active" | "Pending Approval" | "Unlinked"
-        registrationDate: "2026-07-08",
-        adminId: "ADM-004B" // Assigned admin foreign key from ER diagram
-    });
+    // Profile Data State
+    const [profile, setProfile] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+    const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
 
-    // Input States for Profile Updates (Form handling)
+    // Editable Inputs
     const [isEditing, setIsEditing] = useState(false);
-    const [editedPhone, setEditedPhone] = useState(userData.phone);
-    const [editedLocation, setEditedLocation] = useState(userData.location);
-    const [editedPond, setEditedPond] = useState(userData.pondName);
+    const [editedPhone, setEditedPhone] = useState('');
+    const [editedLocation, setEditedLocation] = useState('');
+    const [editedPond, setEditedPond] = useState('');
     const [newHardwareId, setNewHardwareId] = useState('');
 
-    // Handle Profile Changes Save (Updates User Entity in MongoDB Layer 3)
-    const handleSaveProfile = (e) => {
-        e.preventDefault();
-        setUserData(prev => ({
-            ...prev,
-            phone: editedPhone,
-            location: editedLocation,
-            pondName: editedPond
-        }));
-        setIsEditing(false);
-        console.log("Updating USER entity in DB:", { editedPhone, editedLocation, editedPond });
+    // Fetch Profile from MongoDB Backend
+    const fetchProfile = async () => {
+        if (!user) return;
+        try {
+            setLoading(true);
+            const token = await user.getIdToken();
+            const response = await fetch('http://localhost:5000/api/users/profile', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const result = await response.json();
+
+            if (result.success && result.data) {
+                const data = result.data;
+                setProfile(data);
+                setEditedPhone(data.phone || '');
+                setEditedLocation(data.location || '');
+                setEditedPond(data.pondName || '');
+            }
+        } catch (err) {
+            console.error("Profile Fetch Error:", err);
+            setStatusMsg({ type: 'error', text: 'Failed to load profile data.' });
+        } finally {
+            setLoading(false);
+        }
     };
 
-    // Handle New Device Linking Request from Profile
-    const handleLinkDevice = (e) => {
-        e.preventDefault();
-        if (!newHardwareId) return;
+    useEffect(() => {
+        if (user) {
+            fetchProfile();
+        }
+    }, [user]);
 
-        // Triggers the "owns" relationship pipeline to Layer 7 Admin Approval
-        setDeviceData({
-            deviceId: "DEV-GEN-NEW",
-            deviceHardwareId: newHardwareId.trim().toUpperCase(),
-            deviceStatus: "Pending Approval",
-            registrationDate: new Date().toISOString().split('T')[0],
-            adminId: "UNASSIGNED"
-        });
-        setNewHardwareId('');
-        console.log("New Device registration request initialized for hardware ID:", newHardwareId);
+    // Handle Profile Save
+    const handleSaveProfile = async (e) => {
+        e.preventDefault();
+        if (!user) return;
+
+        try {
+            setSaving(true);
+            setStatusMsg({ type: '', text: '' });
+            const token = await user.getIdToken();
+
+            const response = await fetch('http://localhost:5000/api/users/profile', {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    phone: editedPhone,
+                    location: editedLocation,
+                    pondName: editedPond
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                setProfile(result.data);
+                setIsEditing(false);
+                setStatusMsg({ type: 'success', text: 'Profile updated successfully!' });
+            } else {
+                throw new Error(result.message || 'Update failed');
+            }
+        } catch (err) {
+            console.error("Save Profile Error:", err);
+            setStatusMsg({ type: 'error', text: err.message || 'Failed to update profile.' });
+        } finally {
+            setSaving(false);
+        }
     };
+
+    // Handle New Hardware Binding Request
+    const handleLinkDevice = async (e) => {
+        e.preventDefault();
+        if (!newHardwareId || !user) return;
+
+        try {
+            setSaving(true);
+            setStatusMsg({ type: '', text: '' });
+            const token = await user.getIdToken();
+
+            const response = await fetch('http://localhost:5000/api/users/profile', {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    newDeviceId: newHardwareId.trim().toUpperCase()
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                setProfile(result.data);
+                setNewHardwareId('');
+                setStatusMsg({ type: 'success', text: 'Hardware binding request submitted for admin approval!' });
+            } else {
+                throw new Error(result.message || 'Binding failed');
+            }
+        } catch (err) {
+            console.error("Link Device Error:", err);
+            setStatusMsg({ type: 'error', text: err.message || 'Failed to link hardware.' });
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    if (loading) {
+        return (
+            <div className="bg-slate-900 min-h-screen flex flex-col items-center justify-center p-6 text-slate-100">
+                <Loader2 className="animate-spin text-teal-400 mb-3" size={36} />
+                <p className="text-slate-400 font-semibold text-sm">Loading identity attributes...</p>
+            </div>
+        );
+    }
+
+    const deviceStatus = profile?.deviceStatus || (profile?.deviceId ? 'active' : 'unlinked');
 
     return (
         <div className="bg-slate-900 p-4 md:p-6 text-slate-100 font-sans min-h-screen">
             <div className="max-w-5xl mx-auto space-y-6">
 
+                {/* Status Feedback Toast */}
+                {statusMsg.text && (
+                    <div className={`p-3.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-all ${statusMsg.type === 'success' ? 'bg-emerald-950/80 border border-emerald-500/30 text-emerald-300' : 'bg-rose-950/80 border border-rose-500/30 text-rose-300'
+                        }`}>
+                        <span className="flex items-center gap-2">
+                            {statusMsg.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
+                            {statusMsg.text}
+                        </span>
+                        <button onClick={() => setStatusMsg({ type: '', text: '' })} className="text-slate-400 hover:text-white">✕</button>
+                    </div>
+                )}
+
                 {/* Upper Identity Banner */}
                 <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-md flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/5 rounded-full blur-2xl pointer-events-none" />
 
-                    {/* <img className="w-20 h-20 bg-slate-700 border-2 border-teal-500/40 rounded-full flex items-center justify-center text-teal-400 font-bold text-2xl shadow-inner uppercase">
-                        {user.photURL}
-                    </img> */}
-                    <img className="w-20 h-20 bg-slate-700 border-2 border-teal-500/40 rounded-full flex items-center justify-center text-teal-400 font-bold text-2xl shadow-inner uppercase" src={user.photoURL} alt="abch" />
+                    {/* Dynamic Avatar with Initial Fallback */}
+                    {user?.photoURL ? (
+                        <img
+                            className="w-20 h-20 bg-slate-700 border-2 border-teal-500/40 rounded-full object-cover shadow-inner"
+                            src={user.photoURL}
+                            alt={profile?.fullName || 'User'}
+                        />
+                    ) : (
+                        <div className="w-20 h-20 bg-teal-950 border-2 border-teal-500/40 rounded-full flex items-center justify-center text-teal-400 font-extrabold text-2xl uppercase shadow-inner">
+                            {profile?.fullName ? profile.fullName.charAt(0) : 'U'}
+                        </div>
+                    )}
 
                     <div className="text-center sm:text-left space-y-1">
-                        <h1 className="text-xl font-extrabold text-white">{user.displayName}</h1>
+                        <h1 className="text-xl font-extrabold text-white">{profile?.fullName || user?.displayName || 'Registered Farmer'}</h1>
                         <p className="text-xs text-slate-400 flex items-center justify-center sm:justify-start gap-1">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-                            Registered Farmer Profile | ID: <span className="font-mono">{userData.userId}</span>
+                            Registered Farmer Profile | ID: <span className="font-mono text-slate-300">{profile?._id || 'N/A'}</span>
                         </p>
                     </div>
                 </div>
@@ -93,8 +207,15 @@ const UserProfile = () => {
                                 <User size={18} className="text-teal-400" /> Personal & Aquaculture Attributes
                             </h2>
                             <button
-                                onClick={() => setIsEditing(!isEditing)}
-                                className="text-xs text-teal-400 hover:underline font-medium"
+                                onClick={() => {
+                                    setIsEditing(!isEditing);
+                                    if (isEditing) {
+                                        setEditedPhone(profile?.phone || '');
+                                        setEditedLocation(profile?.location || '');
+                                        setEditedPond(profile?.pondName || '');
+                                    }
+                                }}
+                                className="text-xs text-teal-400 hover:underline font-medium cursor-pointer"
                             >
                                 {isEditing ? 'Cancel Changes' : 'Edit Profile'}
                             </button>
@@ -105,13 +226,13 @@ const UserProfile = () => {
                                 <div className="form-control">
                                     <label className="label py-1 text-xs text-slate-400 font-semibold">Full Name (Read-Only)</label>
                                     <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-xl text-sm text-slate-300 font-medium flex items-center gap-2">
-                                        <User size={14} className="text-slate-600" /> {userData.fullName}
+                                        <User size={14} className="text-slate-600" /> {profile?.fullName || user?.displayName || 'N/A'}
                                     </div>
                                 </div>
                                 <div className="form-control">
                                     <label className="label py-1 text-xs text-slate-400 font-semibold">Email Address (Auth ID)</label>
                                     <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-xl text-sm text-slate-400 font-mono truncate flex items-center gap-2">
-                                        <Mail size={14} className="text-slate-600" /> {userData.email}
+                                        <Mail size={14} className="text-slate-600" /> {profile?.email || user?.email || 'N/A'}
                                     </div>
                                 </div>
                             </div>
@@ -119,23 +240,31 @@ const UserProfile = () => {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="form-control">
                                     <label className="label py-1 text-xs text-slate-400 font-semibold">Contact Phone</label>
-                                    <input
-                                        type="text"
-                                        className="input input-bordered bg-slate-900 disabled:bg-slate-900/40 border-slate-700 text-sm text-white rounded-xl focus:outline-teal-400"
-                                        value={editedPhone}
-                                        onChange={(e) => setEditedPhone(e.target.value)}
-                                        disabled={!isEditing}
-                                    />
+                                    <div className="relative">
+                                        <input
+                                            type="text"
+                                            className="input input-bordered bg-slate-900 disabled:bg-slate-900/40 border-slate-700 text-sm text-white rounded-xl focus:outline-teal-400 w-full pl-9"
+                                            value={editedPhone}
+                                            onChange={(e) => setEditedPhone(e.target.value)}
+                                            disabled={!isEditing}
+                                            placeholder="+880 1700-000000"
+                                        />
+                                        <Phone size={14} className="absolute left-3 top-3.5 text-slate-500" />
+                                    </div>
                                 </div>
                                 <div className="form-control">
                                     <label className="label py-1 text-xs text-slate-400 font-semibold">Geographic Location</label>
-                                    <input
-                                        type="text"
-                                        className="input input-bordered bg-slate-900 disabled:bg-slate-900/40 border-slate-700 text-sm text-white rounded-xl focus:outline-teal-400"
-                                        value={editedLocation}
-                                        onChange={(e) => setEditedLocation(e.target.value)}
-                                        disabled={!isEditing}
-                                    />
+                                    <div className="relative">
+                                        <input
+                                            type="text"
+                                            className="input input-bordered bg-slate-900 disabled:bg-slate-900/40 border-slate-700 text-sm text-white rounded-xl focus:outline-teal-400 w-full pl-9"
+                                            value={editedLocation}
+                                            onChange={(e) => setEditedLocation(e.target.value)}
+                                            disabled={!isEditing}
+                                            placeholder="e.g. Cumilla, Bangladesh"
+                                        />
+                                        <MapPin size={14} className="absolute left-3 top-3.5 text-slate-500" />
+                                    </div>
                                 </div>
                             </div>
 
@@ -155,8 +284,13 @@ const UserProfile = () => {
                             </div>
 
                             {isEditing && (
-                                <button type="submit" className="btn btn-sm bg-teal-500 hover:bg-teal-600 border-none text-white rounded-xl mt-2 px-4 normal-case flex items-center gap-1.5 ml-auto">
-                                    <Save size={14} /> Update Identity Schema
+                                <button
+                                    type="submit"
+                                    disabled={saving}
+                                    className="btn btn-sm bg-teal-500 hover:bg-teal-600 border-none text-white rounded-xl mt-2 px-4 normal-case flex items-center gap-1.5 ml-auto cursor-pointer"
+                                >
+                                    {saving ? <Loader2 className="animate-spin" size={14} /> : <Save size={14} />}
+                                    Update Identity Schema
                                 </button>
                             )}
                         </form>
@@ -172,50 +306,56 @@ const UserProfile = () => {
                             </div>
 
                             {/* Conditional View based on Device Status */}
-                            {deviceData.deviceStatus !== 'Unlinked' ? (
+                            {profile?.deviceId ? (
                                 <div className="space-y-4">
                                     <div className="p-4 bg-slate-900/60 border border-slate-700/50 rounded-xl space-y-3">
                                         <div className="flex items-center justify-between">
                                             <span className="text-[11px] font-bold font-mono tracking-wider text-slate-500 uppercase">Hardware ID</span>
-                                            <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide flex items-center gap-1 ${deviceData.deviceStatus === 'Active'
+                                            <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide flex items-center gap-1 ${deviceStatus === 'active'
                                                 ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/30'
                                                 : 'bg-amber-950 text-amber-400 border border-amber-800/30 animate-pulse'
                                                 }`}>
-                                                {deviceData.deviceStatus === 'Active' ? <CheckCircle2 size={10} /> : <Clock size={10} />}
-                                                {deviceData.deviceStatus}
+                                                {deviceStatus === 'active' ? <CheckCircle2 size={10} /> : <Clock size={10} />}
+                                                {deviceStatus === 'active' ? 'Active Node' : 'Pending Approval'}
                                             </span>
                                         </div>
                                         <div className="text-md font-mono font-extrabold text-white tracking-wide">
-                                            {deviceData.deviceHardwareId}
+                                            {profile.deviceId}
                                         </div>
                                         <div className="text-[10px] text-slate-500 flex items-center justify-between pt-2 border-t border-slate-800 font-mono">
-                                            <span>Registered: {deviceData.registrationDate}</span>
-                                            <span>Verifier ID: {deviceData.adminId}</span>
+                                            <span className="flex items-center gap-1">
+                                                <Calendar size={10} /> {profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : 'N/A'}
+                                            </span>
+                                            <span>Telemetry Sync: Auto</span>
                                         </div>
                                     </div>
 
-                                    {deviceData.deviceStatus === 'Pending Approval' && (
+                                    {deviceStatus !== 'active' && (
                                         <p className="text-[11px] text-amber-400/80 leading-relaxed bg-amber-950/20 p-2.5 rounded-lg border border-amber-900/30">
-                                            Your core node registration is awaiting verification from the admin pool. Initial telemetry synchronization will commence automatically upon deployment.
+                                            Your core node registration is awaiting verification from the admin pool. Telemetry synchronization will commence automatically upon activation.
                                         </p>
                                     )}
                                 </div>
                             ) : (
-                                /* Form to link a device if current schema has deviceId as null */
+                                /* Form to link a device if deviceId is null */
                                 <form onSubmit={handleLinkDevice} className="space-y-3">
                                     <p className="text-xs text-slate-400 leading-relaxed">No telemetry node is currently associated with this profile account structure.</p>
                                     <div className="form-control">
                                         <input
                                             type="text"
-                                            placeholder="Enter Hardware Identifier (e.g. AM-NODE-XXXX)"
+                                            placeholder="Hardware ID (e.g. AQM-device-003-2026)"
                                             className="input input-bordered bg-slate-900 border-slate-700 text-xs text-white rounded-xl focus:outline-teal-400 font-mono w-full placeholder:text-slate-600"
                                             value={newHardwareId}
                                             onChange={(e) => setNewHardwareId(e.target.value)}
                                             required
                                         />
                                     </div>
-                                    <button type="submit" className="btn btn-xs bg-teal-500 hover:bg-teal-600 border-none text-white rounded-lg w-full py-2 h-auto normal-case font-medium">
-                                        Request Hardware Binding
+                                    <button
+                                        type="submit"
+                                        disabled={saving}
+                                        className="btn btn-xs bg-teal-500 hover:bg-teal-600 border-none text-white rounded-lg w-full py-2 h-auto normal-case font-medium cursor-pointer"
+                                    >
+                                        {saving ? <Loader2 className="animate-spin" size={12} /> : 'Request Hardware Binding'}
                                     </button>
                                 </form>
                             )}
