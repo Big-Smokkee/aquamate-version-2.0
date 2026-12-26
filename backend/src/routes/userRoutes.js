@@ -3,6 +3,7 @@ const router = express.Router();
 const {
     registerOrSyncUser,
     getUserProfile,
+    updateUserProfile,
     getAllDevicesForAdmin,
     updateDeviceStatus
 } = require('../controllers/userController.js');
@@ -16,6 +17,7 @@ router.post('/register', registerOrSyncUser);
 
 // 🎯 ইউজার প্রোফাইল এন্ডপয়েন্ট (এখন এটি পুরোপুরি সুরক্ষিত!)
 router.get('/profile', verifyToken, getUserProfile); // 👈 এখানে verifyToken বসিয়ে দিলাম
+router.patch('/profile', verifyToken, updateUserProfile);
 
 // 🖥️ Admin Endpoints
 router.get('/admin/devices', verifyAdmin, getAllDevicesForAdmin);
