@@ -2,7 +2,9 @@
   {
     "id": 1,
     "title": "Real-Time Sensor Tracking",
+    "title_bn": "রিয়েল-টাইম সেন্সর ট্র্যাকিং",
     "description": "Continuously measures pH, Dissolved Oxygen (DO), and Temperature using our rugged ESP32-based node. No more manual testing.",
+    "description_bn": "আমাদের টেকসই ESP32-ভিত্তিক নোড ব্যবহার করে নিরবচ্ছিন্নভাবে pH, দ্রবীভূত অক্সিজেন (DO) এবং তাপমাত্রা পরিমাপ করে। ম্যানুয়াল পরীক্ষার আর প্রয়োজন নেই।",
     "icon": "Activity",
     "bgColor": "bg-blue-500/10",
     "borderColor": "group-hover:border-blue-400"
@@ -10,7 +12,9 @@
   {
     "id": 2,
     "title": "Automated SMS Alerts",
+    "title_bn": "স্বয়ংক্রিয় SMS অ্যালার্ট",
     "description": "Instantly sends SMS and email notifications to your phone the moment water parameters drop below safe, pre-set thresholds.",
+    "description_bn": "পানির মান নির্ধারিত নিরাপদ মাত্রার নিচে নামামাত্রই আপনার ফোনে তাৎক্ষণিক SMS এবং ইমেইল নোটিফিকেশন পাঠায়।",
     "icon": "BellRing",
     "bgColor": "bg-error/10",
     "borderColor": "group-hover:border-error"
@@ -18,7 +22,9 @@
   {
     "id": 3,
     "title": "Farmer-Friendly Dashboard",
+    "title_bn": "কৃষক-বান্ধব ড্যাশবোর্ড",
     "description": "A simple, multilingual interface that translates complex water data into clear, color-coded health statuses (Safe / Warning / Danger).",
+    "description_bn": "একটি সহজ ও বহুভাষিক ইন্টারফেস যা জটিল পানির ডেটাকে স্পষ্ট রঙিন স্ট্যাটাসে (নিরাপদ / সতর্কতা / বিপদ) রূপান্তর করে।",
     "icon": "Smartphone",
     "bgColor": "bg-emerald-500/10",
     "borderColor": "group-hover:border-emerald-400"
@@ -26,7 +32,9 @@
   {
     "id": 4,
     "title": "Built for Local Ponds",
+    "title_bn": "স্থানীয় পুকুরের জন্য তৈরি",
     "description": "Waterproof casing, power-efficient, and optimized specifically for standard 150–200 sq meter ponds in Bangladesh.",
+    "description_bn": "ওয়াটারপ্রুফ কেসিং, বিদ্যুৎ-সাশ্রয়ী এবং বিশেষভাবে বাংলাদেশের ১৫০–২০০ বর্গমিটার আয়তনের সাধারণ পুকুরের জন্য উপযোগী।",
     "icon": "Droplet",
     "bgColor": "bg-cyan-500/10",
     "borderColor": "group-hover:border-cyan-400"

@@ -2,7 +2,9 @@
   {
     "id": 1,
     "title": "Install the Node",
+    "title_bn": "নোডটি স্থাপন করুন",
     "description": "Drop the waterproof Aqua Mate device into your pond. The ESP32 sensors start reading pH, DO, and Temp instantly.",
+    "description_bn": "ওয়াটারপ্রুফ অ্যাকুয়া মেট ডিভাইসটি পুকুরে বসিয়ে দিন। ESP32 সেন্সরগুলো তাৎক্ষণিকভাবে pH, DO এবং তাপমাত্রা পরিমাপ শুরু করবে।",
     "icon": "Cpu",
     "gradient": "from-cyan-500 to-blue-500",
     "shadow": "shadow-blue-500/30"
@@ -10,7 +12,9 @@
   {
     "id": 2,
     "title": "Smart Cloud Sync",
+    "title_bn": "স্মার্ট ক্লাউড সিঙ্ক",
     "description": "Data is transmitted via WiFi (or GSM) to our secure cloud database, where the system analyzes the water health 24/7.",
+    "description_bn": "ওয়াইফাই (বা GSM)-এর মাধ্যমে ডেটা আমাদের নিরাপদ ক্লাউড ডেটাবেসে পাঠানো হয়, যেখানে সিস্টেম ২৪/৭ পানির মান বিশ্লেষণ করে।",
     "icon": "Wifi",
     "gradient": "from-purple-500 to-indigo-500",
     "shadow": "shadow-purple-500/30"
@@ -18,7 +22,9 @@
   {
     "id": 3,
     "title": "Instant SMS Alerts",
+    "title_bn": "তাৎক্ষণিক SMS অ্যালার্ট",
     "description": "If parameters hit critical thresholds, you and your workers get an immediate SMS. Prevent the loss before it happens.",
+    "description_bn": "পানির মান ঝুঁকিপূর্ণ মাত্রায় পৌঁছালে আপনি ও আপনার কর্মীরা সাথে সাথে SMS পাবেন। ক্ষতি হওয়ার আগেই ব্যবস্থা নিন।",
     "icon": "MessageSquareText",
     "gradient": "from-emerald-400 to-green-500",
     "shadow": "shadow-emerald-500/30"
