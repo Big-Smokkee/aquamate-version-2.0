@@ -14,23 +14,22 @@ const SensorDataSchema = new mongoose.Schema({
     },
     temperature: {
         type: Number,
-        required: [true, 'Temperature (float) is required']
     },
     ph: {
         type: Number,
-        required: [true, 'pH (float) is required']
+
     },
     turbidity: {
         type: Number,
-        required: [true, 'Turbidity (float) is required']
+
     },
     humidity: {
         type: Number,
-        required: [true, 'Humidity (float) is required']
+
     },
     waterLevel: {
         type: Number,
-        required: [true, 'Water level (float) is required']
+
     },
     timestamp: {
         type: Date,

@@ -38,7 +38,7 @@ const UserProfile = () => {
         try {
             setLoading(true);
             const token = await user.getIdToken();
-            const response = await fetch('http://localhost:5000/api/users/profile', {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/profile`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -76,7 +76,7 @@ const UserProfile = () => {
             setStatusMsg({ type: '', text: '' });
             const token = await user.getIdToken();
 
-            const response = await fetch('http://localhost:5000/api/users/profile', {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/profile`, {
                 method: 'PATCH',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -116,7 +116,7 @@ const UserProfile = () => {
             setStatusMsg({ type: '', text: '' });
             const token = await user.getIdToken();
 
-            const response = await fetch('http://localhost:5000/api/users/profile', {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/profile`, {
                 method: 'PATCH',
                 headers: {
                     'Authorization': `Bearer ${token}`,

@@ -23,7 +23,7 @@ const AdminDashboard = () => {
             // 🔥 ফায়ারবেজ থেকে একদম লেটেস্ট সিকিউর টোকেন জেনারেট করা (যার ভেতর admin: true সিলটি আছে)
             const token = await user.getIdToken();
 
-            const response = await fetch('http://localhost:5000/api/users/admin/devices', {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/admin/devices`, {
                 headers: {
                     'Authorization': `Bearer ${token}` // ব্যাকএন্ড মিডলওয়্যারের জন্য টোকেন পাস করলাম
                 }
@@ -55,7 +55,7 @@ const AdminDashboard = () => {
             // প্রতিটা অ্যাকশনের জন্য লেটেস্ট টোকেন নিয়ে নেওয়া সেফ
             const token = await user.getIdToken();
 
-            const response = await fetch('http://localhost:5000/api/users/admin/device-status', {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/admin/device-status`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

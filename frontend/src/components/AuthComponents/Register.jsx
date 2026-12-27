@@ -50,7 +50,7 @@ const Register = () => {
                             pondName: firm
                         };
 
-                        fetch("http://localhost:5000/api/users/register", {
+                        fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/register`, {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify(mongoUser),
@@ -98,7 +98,7 @@ const Register = () => {
                     pondName: "My Tilapia Pond"
                 };
 
-                fetch("http://localhost:5000/api/users/register", {
+                fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/register`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(mongoUser),

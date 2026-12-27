@@ -35,7 +35,7 @@ const Drawer = () => {
             if (!user) return;
             try {
                 const token = await user.getIdToken();
-                const response = await fetch(`http://localhost:5000/api/users/profile`, {
+                const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/profile`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await response.json();
@@ -63,7 +63,7 @@ const Drawer = () => {
             if (!user) return;
             try {
                 const token = await user.getIdToken();
-                const response = await fetch('http://localhost:5000/api/alerts/my-alerts', {
+                const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/alerts/my-alerts`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const result = await response.json();

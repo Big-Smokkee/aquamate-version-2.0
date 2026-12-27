@@ -41,7 +41,7 @@ const AlertSection = () => {
             if (!isSilent) setLoading(true); // প্রথমবার শুধু স্পিনার দেখাবে
 
             const token = await user.getIdToken();
-            const response = await fetch('http://localhost:5000/api/alerts/my-alerts', {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/alerts/my-alerts`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             const result = await response.json();
@@ -75,7 +75,7 @@ const AlertSection = () => {
         if (!user) return;
         try {
             const token = await user.getIdToken();
-            const response = await fetch(`http://localhost:5000/api/alerts/${alertId}/read`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/alerts/${alertId}/read`, {
                 method: 'PATCH',
                 headers: {
                     'Authorization': `Bearer ${token}`,

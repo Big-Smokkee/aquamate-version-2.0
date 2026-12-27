@@ -977,7 +977,7 @@ const HistoricalReport = () => {
             const token = await user.getIdToken();
 
             const profileRes = await fetch(
-                'http://localhost:5000/api/users/profile',
+                `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/profile`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,
@@ -1037,7 +1037,7 @@ const HistoricalReport = () => {
         if (!targetId) return;
 
         try {
-            let url = `http://localhost:5000/api/sensor-data/history/${targetId}`;
+            let url = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/sensor-data/history/${targetId}`;
 
             if (start || end) {
                 const params = new URLSearchParams();

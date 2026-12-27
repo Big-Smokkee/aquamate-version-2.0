@@ -21,7 +21,7 @@ const Dashboard = () => {
             setLoading(true);
             const token = await user.getIdToken();
 
-            const response = await fetch(`http://localhost:5000/api/users/profile`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/profile`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             const result = await response.json();
@@ -55,7 +55,7 @@ const Dashboard = () => {
             setIsSyncing(true);
 
             // ভুল রাউট পরিবর্তন করে সঠিক ব্যাকএন্ড রাউট `/api/sensor-data/latest/:deviceId` দেওয়া হলো
-            const response = await fetch(`http://localhost:5000/api/sensor-data/latest/${deviceId}`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/sensor-data/latest/${deviceId}`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -95,7 +95,7 @@ const Dashboard = () => {
         try {
             setLoading(true);
             const token = await user.getIdToken();
-            const response = await fetch(`http://localhost:5000/api/users/link-device`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/link-device`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
