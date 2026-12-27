@@ -79,6 +79,14 @@ const Dashboard = () => {
         }
     };
 
+    useEffect(() => {
+        if (!user || !associatedDevice) return;
+        const id = setInterval(async () => {
+            fetchRealTimeData(associatedDevice, await user.getIdToken());
+        }, 10000);
+        return () => clearInterval(id);
+    }, [user, associatedDevice]);
+
     // ৩. নতুন ইউজারের জন্য ডিভাইস লিঙ্ক করার ফাংশন
     const handleLinkDevice = async (e) => {
         e.preventDefault();
