@@ -2,8 +2,10 @@ import Feature from '../../components/HomeComponets/Feature/Feature';
 import { Shield } from 'lucide-react';
 import { useLoaderData } from 'react-router';
 import { useState, useEffect } from 'react';
+import { useLanguage } from '../../provider/LanguageProvider';
 
 const Features = () => {
+    const { lang, t } = useLanguage();
     const loaderData = useLoaderData();
     const [featureData, setFeatureData] = useState(loaderData || []);
 
@@ -28,13 +30,13 @@ const Features = () => {
                 <div className="text-center max-w-2xl mx-auto mb-16">
 
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 w-max text-sm font-semibold">
-                        <Shield></Shield> Core Capabilities
+                        <Shield></Shield> {t('features.badge')}
                     </div>
                     <h2 className="text-transparent bg-clip-text bg-linear-to-r from-emerald-500 to-teal-500 text-3xl md:text-5xl font-extrabold leading-tight raleway">
-                        Everything you need. <br /> Nothing you don't.
+                        {t('features.titleLine1')} <br /> {t('features.titleLine2')}
                     </h2>
                     <p className="text-lg text-base-content/70 inter">
-                        Engineered specifically to solve the real-world problems of smallholder aquaculture. Powerful IoT technology, simplified for everyday use.
+                        {t('features.description')}
                     </p>
                 </div>
 

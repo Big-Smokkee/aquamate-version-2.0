@@ -1,16 +1,17 @@
+import { useLanguage } from '../../../provider/LanguageProvider';
 
 const SDGAlignment = ({ sdg }) => {
-    return (
+    const { lang } = useLanguage();
 
-        < div
+    return (
+        <div
             className="group relative bg-base-100 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-base-200 overflow-hidden flex flex-col h-full hover:-translate-y-1"
         >
             {/* Colored Top Bar */}
-            < div
+            <div
                 className="h-2 w-full transition-all duration-300"
-                style={{ backgroundColor: sdg.colorCode }
-                }
-            ></div >
+                style={{ backgroundColor: sdg.colorCode }}
+            ></div>
 
             <div className="p-6 sm:p-8 grow flex flex-col">
                 {/* Number & Icon Header */}
@@ -23,18 +24,18 @@ const SDGAlignment = ({ sdg }) => {
                     </div>
                     <div
                         className="p-3 rounded-xl shadow-lg transition-transform duration-300 group-hover:scale-110"
-                        style={{ backgroundColor: `${sdg.colorCode}15`, color: sdg.colorCode }} // 15 is hex for ~8% opacity
+                        style={{ backgroundColor: `${sdg.colorCode}15`, color: sdg.colorCode }}
                     >
                         <img src={sdg.iconName} alt="sdg icon" />
                     </div>
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-bold text-base-content mb-3 group-hover:text-transparent transition-colors space  bg-clip-text bg-linear-to-r from-blue-600 to-cyan-500">
-                    {sdg.title}
+                <h3 className="text-xl font-bold text-base-content mb-3 group-hover:text-transparent transition-colors space bg-clip-text bg-linear-to-r from-blue-600 to-cyan-500">
+                    {lang === 'bn' ? sdg.title_bn || sdg.title : sdg.title}
                 </h3>
                 <p className="text-base-content/70 text-sm leading-relaxed grow raleway">
-                    {sdg.impact}
+                    {lang === 'bn' ? sdg.impact_bn || sdg.impact : sdg.impact}
                 </p>
 
                 {/* Subtle bottom border effect on hover */}
@@ -43,7 +44,7 @@ const SDGAlignment = ({ sdg }) => {
                     style={{ backgroundColor: sdg.colorCode }}
                 ></div>
             </div>
-        </div >
+        </div>
     );
 };
 

@@ -1,5 +1,7 @@
 import React from 'react';
 import { Cpu, Wifi, MessageSquareText } from 'lucide-react';
+import { useLanguage } from '../../../provider/LanguageProvider';
+
 const icons = {
     Cpu,
     Wifi,
@@ -7,7 +9,9 @@ const icons = {
 };
 
 const HowItWork = ({ step }) => {
+    const { lang } = useLanguage();
     const IconComponent = icons[step.icon];
+
     return (
         <div
             key={step.id}
@@ -15,7 +19,6 @@ const HowItWork = ({ step }) => {
         >
             {/* Vibrant Icon Box */}
             <div className={`w-20 h-20 mx-auto rounded-2xl bg-linear-to-br ${step.gradient} shadow-lg ${step.shadow} flex items-center justify-center mb-8 transform group-hover:scale-110 transition-transform duration-300`}>
-                {/* {step.icon} */}
                 {IconComponent && <IconComponent size={32} className="text-current" />}
             </div>
 
@@ -27,10 +30,10 @@ const HowItWork = ({ step }) => {
             {/* Text Content */}
             <div className="text-center">
                 <h3 className="text-2xl font-bold mb-3 text-base-content group-hover:text-transparent bg-clip-text bg-linear-to-r from-emerald-500 to-teal-500 transition-colors duration-300 raleway">
-                    {step.title}
+                    {lang === 'bn' ? step.title_bn || step.title : step.title}
                 </h3>
                 <p className="text-base-content/70 leading-relaxed inter">
-                    {step.description}
+                    {lang === 'bn' ? step.description_bn || step.description : step.description}
                 </p>
             </div>
         </div>

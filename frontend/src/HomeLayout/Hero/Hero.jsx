@@ -1,7 +1,9 @@
 import React from 'react';
 import { Activity, ShieldCheck, Droplets, ArrowRight } from 'lucide-react';
 import aquaMateImg from '../../assets/demo-aquamate.jpeg'
+import { useLanguage } from '../../provider/LanguageProvider';
 const Hero = () => {
+    const { t } = useLanguage();
     return (
         <section className="bg-base-100 text-base-content py-16 lg:py-24 overflow-hidden">
             <div className="container mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-12">
@@ -10,26 +12,26 @@ const Hero = () => {
                 <div className="lg:w-1/2 flex flex-col gap-6 z-10">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 w-max text-sm font-semibold">
                         <Activity size={16} />
-                        <span className='inter'>Smart Aquaculture for Bangladesh</span>
+                        <span className='inter'>{t('hero.badge')}</span>
                     </div>
 
                     <h1 className="text-4xl lg:text-6xl font-bold leading-tight space">
-                        Stop Guessing. <br />
-                        <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-500 to-teal-500">Start Knowing.</span>
+                        {t('hero.titleLine1')} <br />
+                        <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-500 to-teal-500">{t('hero.titleLine2')}</span>
                     </h1>
 
                     <p className="text-lg text-base-content/80 max-w-lg inter">
-                        Protect your pond with Aqua Mate's real-time IoT monitoring. Get instant SMS alerts for dangerous pH and oxygen drops before they hurt your harvest.
+                        {t('hero.description')}
                     </p>
 
                     {/* Call to Action Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 mt-4">
                         <button className="btn  btn-outline border-teal-600 hover:text-teal-600 hover:bg-base-100 bg-teal-600 text-white rounded-xl font-semibold transition-all duration-300 shadow-sm btn-lg">
-                            Get Aqua Mate
+                            {t('hero.primaryCta')}
                             <ArrowRight size={20} />
                         </button>
                         <button className="btn btn-lg btn-outline border-teal-600 text-teal-600  hover:border-teal-600 hover:text-white rounded-2xl raleway font-semibold transition-all duration-300 shadow-sm hover:bg-teal-600 ">
-                            Watch Demo
+                            {t('hero.secondaryCta')}
                         </button>
                     </div>
 
@@ -37,11 +39,11 @@ const Hero = () => {
                     <div className="flex items-center gap-6 mt-8 pt-6 border-t border-base-300 raleway">
                         <div className="flex items-center gap-2">
                             <ShieldCheck className="text-success" size={24} />
-                            <span className="text-sm font-medium">Reduces Mortality</span>
+                            <span className="text-sm font-medium">{t('hero.trustMortality')}</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <Droplets className="text-info" size={24} />
-                            <span className="text-sm font-medium">24/7 Water Tracking</span>
+                            <span className="text-sm font-medium">{t('hero.trustTracking')}</span>
                         </div>
                     </div>
                 </div>
